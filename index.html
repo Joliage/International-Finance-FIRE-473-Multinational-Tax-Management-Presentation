@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIRE 473 · Chapter 15 — Multinational Tax Management</title>
+<style>
+:root{
+  --lapis:#2832C2;
+  --lapis-bright:#4B54E8;
+  --lapis-glow:#7A82F4;
+  --lapis-deep:#171D7E;
+  --ink-900:#06081F;
+  --ink-850:#090C2B;
+  --ink-800:#0C1138;
+  --ink-700:#121A52;
+  --surface:rgba(43,52,200,0.10);
+  --surface-2:rgba(255,255,255,0.035);
+  --surface-3:rgba(255,255,255,0.06);
+  --gold:#E9B949;
+  --gold-soft:#F4D78C;
+  --text:#EEF0FF;
+  --text-dim:#A8AFE0;
+  --text-faint:#6B73A8;
+  --line:rgba(140,150,235,0.20);
+  --line-soft:rgba(140,150,235,0.12);
+  --good:#3BCB91;
+  --bad:#F26B84;
+  --warn:#F0A93B;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:"SF Mono","Cascadia Code","JetBrains Mono",Consolas,ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:
+    radial-gradient(1200px 700px at 78% -10%, rgba(74,84,232,0.22), transparent 60%),
+    radial-gradient(900px 600px at 8% 110%, rgba(43,52,200,0.20), transparent 60%),
+    linear-gradient(160deg, var(--ink-900) 0%, var(--ink-850) 45%, var(--ink-800) 100%);
+  color:var(--text);
+  font-family:var(--sans);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* lapis-lazuli gold fleck signature layer */
+#flecks{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 22%, rgba(233,185,73,.55), transparent 60%),
+    radial-gradient(1.1px 1.1px at 28% 64%, rgba(233,185,73,.40), transparent 60%),
+    radial-gradient(1.6px 1.6px at 47% 12%, rgba(244,215,140,.45), transparent 60%),
+    radial-gradient(1.0px 1.0px at 63% 78%, rgba(233,185,73,.35), transparent 60%),
+    radial-gradient(1.5px 1.5px at 81% 34%, rgba(244,215,140,.40), transparent 60%),
+    radial-gradient(1.1px 1.1px at 90% 70%, rgba(233,185,73,.35), transparent 60%),
+    radial-gradient(1.2px 1.2px at 38% 88%, rgba(233,185,73,.30), transparent 60%),
+    radial-gradient(1.3px 1.3px at 72% 18%, rgba(244,215,140,.35), transparent 60%),
+    radial-gradient(1.0px 1.0px at 6% 52%, rgba(233,185,73,.30), transparent 60%),
+    radial-gradient(1.4px 1.4px at 55% 46%, rgba(233,185,73,.25), transparent 60%);
+}
+
+#stage{position:fixed;inset:0;z-index:1;display:flex;align-items:center;justify-content:center}
+#deck{position:absolute;top:50%;left:50%;width:1320px;height:742px;transform:translate(-50%,-50%);transform-origin:center center}
+
+.slide{position:absolute;inset:0;padding:62px 78px 70px;display:none;flex-direction:column;
+  animation:fade .45s ease both}
+.slide.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* HUD */
+#hud{position:absolute;top:0;left:0;right:0;z-index:5;height:6px;background:rgba(255,255,255,0.05)}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--lapis-bright),var(--gold));transition:width .4s ease}
+#sectlabel{position:absolute;top:20px;right:30px;z-index:5;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-faint);font-weight:600}
+#controls{position:absolute;bottom:18px;right:26px;z-index:6;display:flex;align-items:center;gap:12px}
+#counter{font-family:var(--mono);font-size:12px;color:var(--text-faint);letter-spacing:.08em;min-width:64px;text-align:right}
+.navbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);
+  color:var(--text-dim);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s}
+.navbtn:hover{background:var(--lapis);color:#fff;border-color:var(--lapis-bright);transform:translateY(-1px)}
+#hint{position:absolute;bottom:20px;left:26px;z-index:6;font-size:11px;color:var(--text-faint);letter-spacing:.04em}
+#hint .kbd{font-family:var(--mono);background:var(--surface-3);border:1px solid var(--line-soft);border-radius:5px;padding:1px 6px;margin:0 2px;font-size:10.5px;color:var(--text-dim)}
+
+/* typography */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:16px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--gold);display:inline-block;border-radius:2px}
+h1.head{font-family:var(--serif);font-size:40px;line-height:1.08;font-weight:700;letter-spacing:-.01em;color:#fff;margin-bottom:14px}
+h2.head{font-family:var(--serif);font-size:33px;line-height:1.12;font-weight:700;letter-spacing:-.01em;color:#fff;margin-bottom:12px}
+.lede{font-size:17px;line-height:1.5;color:var(--text-dim);max-width:62ch}
+.body{font-size:15px;line-height:1.55;color:var(--text-dim)}
+.tiny{font-size:12.5px;line-height:1.45;color:var(--text-faint)}
+strong,b{color:var(--text);font-weight:700}
+.gold{color:var(--gold-soft)}
+.brightxt{color:var(--lapis-glow)}
+
+/* layout helpers */
+.row{display:flex;gap:24px}
+.col{display:flex;flex-direction:column;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fill{flex:1}
+.center-block{margin:auto 0;display:flex;flex-direction:column}
+.scroll{overflow:auto}
+
+/* cards */
+.card{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:16px;padding:20px 22px;position:relative}
+.card.glow{background:linear-gradient(180deg,rgba(74,84,232,0.12),rgba(43,52,200,0.04));border-color:var(--line)}
+.card h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:.01em}
+.card .body{font-size:14px}
+.card .cap{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+
+.stat{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px}
+.stat .num{font-family:var(--serif);font-size:34px;font-weight:700;color:#fff;line-height:1;letter-spacing:-.01em}
+.stat .num .u{font-size:18px;color:var(--gold-soft);margin-left:2px}
+.stat .lab{font-size:12.5px;color:var(--text-dim);margin-top:8px;line-height:1.35}
+
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--surface-3);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12.5px;color:var(--text-dim);font-weight:600}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--lapis-glow)}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:6px}
+.tag.passive{background:rgba(242,107,132,0.16);color:#ffb4c2;border:1px solid rgba(242,107,132,0.35)}
+.tag.active{background:rgba(59,203,145,0.14);color:#8de9c2;border:1px solid rgba(59,203,145,0.32)}
+
+ul.ticks{list-style:none;display:flex;flex-direction:column;gap:11px}
+ul.ticks li{position:relative;padding-left:26px;font-size:14.5px;line-height:1.45;color:var(--text-dim)}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+ul.ticks li b{color:var(--text)}
+
+/* section divider slides */
+.divider{align-items:flex-start;justify-content:center}
+.divider .dnum{font-family:var(--serif);font-size:150px;font-weight:700;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(122,130,244,0.55);letter-spacing:-.02em;margin-bottom:8px}
+.divider h1.head{font-size:54px}
+.divider .lede{font-size:18px;margin-top:8px}
+.divider .chips{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+
+/* quote */
+.quote{font-family:var(--serif);font-size:24px;line-height:1.4;font-style:italic;color:#fff;max-width:74ch}
+.quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:13px;letter-spacing:.04em;color:var(--gold-soft);margin-top:18px;font-weight:600}
+
+/* ===== interactive tool shell ===== */
+.tool{background:linear-gradient(180deg,rgba(12,17,56,0.72),rgba(9,12,43,0.72));
+  border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;flex:1;display:flex;flex-direction:column;
+  box-shadow:0 30px 70px -40px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.04)}
+.tool-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line-soft);
+  background:rgba(74,84,232,0.06)}
+.tool-bar .t-title{font-size:13.5px;font-weight:700;color:#fff;letter-spacing:.01em;display:flex;align-items:center;gap:9px}
+.tool-bar .t-title .ic{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}
+.tool-bar .t-flag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.tool-body{padding:18px 20px;display:flex;gap:22px;flex:1;min-height:0}
+.panel{display:flex;flex-direction:column;gap:14px}
+.panel.left{width:300px;flex:none}
+.panel.wide{flex:1;min-width:0}
+
+.field{display:flex;flex-direction:column;gap:7px}
+.field .flab{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--text-dim);font-weight:600}
+.field .flab .fval{font-family:var(--mono);font-size:13px;color:var(--gold-soft);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:5px;
+  background:linear-gradient(90deg,var(--lapis-bright) var(--p,50%),rgba(255,255,255,0.1) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;
+  background:#fff;border:3px solid var(--lapis-bright);box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer;transition:.12s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--lapis-bright);cursor:pointer}
+input[type=number],select{background:var(--ink-800);border:1px solid var(--line);border-radius:9px;color:var(--text);
+  font-family:var(--mono);font-size:13px;padding:8px 11px;outline:none;width:100%}
+input[type=number]:focus,select:focus{border-color:var(--lapis-bright)}
+select{cursor:pointer}
+
+.btn{background:var(--lapis);border:1px solid var(--lapis-bright);color:#fff;font-family:var(--sans);font-weight:700;
+  font-size:13px;padding:9px 16px;border-radius:10px;cursor:pointer;transition:.16s;letter-spacing:.01em}
+.btn:hover{background:var(--lapis-bright);transform:translateY(-1px);box-shadow:0 8px 20px -8px var(--lapis-bright)}
+.btn:active{transform:translateY(0)}
+.btn.gold{background:linear-gradient(120deg,var(--gold),#d99f2b);border-color:var(--gold-soft);color:#241a02}
+.btn.gold:hover{box-shadow:0 8px 20px -8px var(--gold)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--text-dim)}
+.btn.ghost:hover{background:var(--surface-3);color:#fff}
+.btn.sm{padding:6px 12px;font-size:12px}
+.seg{display:inline-flex;background:var(--ink-800);border:1px solid var(--line);border-radius:11px;padding:4px;gap:4px}
+.seg button{background:transparent;border:none;color:var(--text-dim);font-family:var(--sans);font-weight:700;font-size:12.5px;
+  padding:7px 14px;border-radius:8px;cursor:pointer;transition:.14s}
+.seg button.on{background:var(--lapis);color:#fff;box-shadow:0 2px 10px -4px var(--lapis-bright)}
+
+.readout{background:var(--ink-800);border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px}
+.readout .rlab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint);font-weight:700;margin-bottom:6px}
+.readout .rbig{font-family:var(--serif);font-size:30px;font-weight:700;color:#fff;line-height:1}
+.readout .rbig.good{color:var(--good)}
+.readout .rbig.bad{color:var(--bad)}
+.readout .rbig.gold{color:var(--gold-soft)}
+.readout .rsub{font-size:12px;color:var(--text-dim);margin-top:6px;line-height:1.4}
+
+table.calc{width:100%;border-collapse:collapse;font-size:13px}
+table.calc td,table.calc th{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line-soft)}
+table.calc th{text-align:right;color:var(--text-faint);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+table.calc td:first-child,table.calc th:first-child{text-align:left;color:var(--text-dim);font-weight:600}
+table.calc td.v{font-family:var(--mono);color:var(--text)}
+table.calc tr.total td{border-top:2px solid var(--line);border-bottom:none;color:#fff;font-weight:700;padding-top:9px}
+table.calc tr.total td.v{color:var(--gold-soft)}
+table.calc.tight td,table.calc.tight th{padding:5px 10px}
+
+/* DOM bar visuals */
+.bars{display:flex;flex-direction:column;gap:13px;width:100%}
+.barrow{display:grid;grid-template-columns:118px 1fr 78px;align-items:center;gap:12px}
+.barrow .blab{font-size:12.5px;color:var(--text-dim);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bartrack{height:26px;background:rgba(255,255,255,0.05);border-radius:7px;overflow:hidden;position:relative}
+.barfill{height:100%;border-radius:7px;transition:width .5s cubic-bezier(.4,1.2,.4,1);display:flex;align-items:center;
+  justify-content:flex-end;padding-right:8px;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.92);font-weight:600;min-width:2px}
+.barval{font-family:var(--mono);font-size:13px;color:var(--gold-soft);text-align:right;font-weight:700}
+
+/* stacked compare bars (transfer pricing / cross credit) */
+.stackwrap{display:flex;gap:30px;align-items:flex-end;height:100%;padding:8px 6px 0}
+.stackcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;height:100%}
+.stackbar{width:100%;max-width:120px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px}
+.seg-block{border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;
+  font-weight:700;color:#fff;transition:height .5s cubic-bezier(.4,1.2,.4,1);min-height:2px;overflow:hidden}
+.stacklab{font-size:13px;font-weight:700;color:var(--text);text-align:center}
+.stacklab .sub{display:block;font-size:11px;color:var(--text-faint);font-weight:600;margin-top:2px}
+
+/* classifier chips */
+.classgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.citem{background:var(--ink-800);border:1px solid var(--line);border-radius:11px;padding:11px 13px;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;transition:.16s;font-size:13px;color:var(--text)}
+.citem:hover{border-color:var(--lapis-bright);background:rgba(74,84,232,0.10)}
+.citem .cstate{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--text-faint)}
+.citem.revealed{cursor:default}
+.citem.revealed.passive{border-color:rgba(242,107,132,0.45);background:rgba(242,107,132,0.08)}
+.citem.revealed.active{border-color:rgba(59,203,145,0.4);background:rgba(59,203,145,0.07)}
+
+/* SVG flow diagram */
+.flowsvg{width:100%;height:100%}
+.fnode rect{transition:.3s}
+.fedge{stroke:var(--line);stroke-width:1.5;fill:none;transition:.3s;marker-end:url(#arrow)}
+.fedge.lit{stroke:var(--gold);stroke-width:2.4}
+.flabel{font-family:var(--sans);font-size:12px;fill:#fff;font-weight:700}
+.fsub{font-family:var(--sans);font-size:10px;fill:var(--text-dim)}
+
+/* legend */
+.legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.legend .lg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-dim);font-weight:600}
+.legend .sw{width:13px;height:13px;border-radius:4px}
+
+/* simple two-col table for content slides */
+table.info{width:100%;border-collapse:collapse;font-size:13.5px}
+table.info td,table.info th{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
+table.info th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+table.info td:first-child{color:#fff;font-weight:700;white-space:nowrap}
+table.info td{color:var(--text-dim);line-height:1.4}
+
+.note-strip{margin-top:auto;padding-top:12px;font-size:11.5px;color:var(--text-faint);border-top:1px solid var(--line-soft);line-height:1.4}
+.kbd{font-family:var(--mono);background:var(--surface-3);border:1px solid var(--line-soft);border-radius:5px;padding:1px 6px;font-size:11px;color:var(--text-dim)}
+
+.formula{font-family:var(--mono);font-size:12.5px;color:var(--lapis-glow);background:rgba(74,84,232,0.08);
+  border:1px solid var(--line-soft);border-radius:9px;padding:9px 13px;display:inline-block;letter-spacing:.01em}
+
+.flash{animation:flash .6s ease}
+@keyframes flash{0%{background:rgba(233,185,73,0.25)}100%{background:transparent}}
+</style>
+</head>
+<body>
+<div id="flecks"></div>
+<div id="hud"><div id="bar"></div></div>
+<div id="sectlabel">Title</div>
+
+<div id="stage">
+<div id="deck">
+
+<!-- ===== SLIDE 1 · TITLE ===== -->
+<section class="slide active" data-section="Title">
+  <div class="center-block" style="gap:0">
+    <div class="eyebrow">FIRE 473 · International Finance</div>
+    <h1 class="head" style="font-size:62px;line-height:1.02;max-width:18ch">Multinational<br>Tax Management</h1>
+    <div class="lede" style="margin-top:18px;max-width:60ch">A live, interactive walk through Chapter&nbsp;15 — how governments tax across borders, and how multinational firms legally manage their worldwide tax burden.</div>
+    <div class="row" style="margin-top:40px;gap:14px;flex-wrap:wrap">
+      <span class="pill"><span class="dot"></span>Eiteman · Stonehill · Moffett — 16th ed.</span>
+      <span class="pill"><span class="dot" style="background:var(--gold)"></span>10 hands-on tools · point &amp; click</span>
+    </div>
+    <div class="row" style="margin-top:46px;align-items:flex-end;justify-content:space-between">
+      <div>
+        <div class="tiny" style="letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700">Presented by</div>
+        <div style="font-family:var(--serif);font-size:24px;color:#fff;margin-top:4px">Naomie Bambara</div>
+      </div>
+      <div class="tiny" style="text-align:right">Chapter 15 &amp; Mini-Case: <span class="gold">The Google Tax</span><br>Spring 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 2 · ROADMAP ===== -->
+<section class="slide" data-section="Roadmap">
+  <div class="eyebrow">Learning Objectives</div>
+  <h2 class="head">What this chapter answers</h2>
+  <div class="grid2" style="margin-top:14px;gap:18px">
+    <div class="card glow"><div class="cap">15.1</div><h3>The rules of the game</h3><div class="body">Tax principles &amp; practices used by governments worldwide — morality, neutrality, worldwide vs. territorial systems, treaties, CFCs, and tax types.</div></div>
+    <div class="card glow"><div class="cap">15.2</div><h3>How firms manage tax</h3><div class="body">The legal toolkit MNEs use to minimize the global bill: debt allocation, foreign tax credits, transfer pricing, cross-crediting, havens, BEPS, and inversions.</div></div>
+    <div class="card glow"><div class="cap">15.3</div><h3>Countries competing</h3><div class="body">The digital economy, national tax competitiveness, and how governments scramble to replace lost revenue.</div></div>
+    <div class="card glow"><div class="cap">15.4</div><h3>The 2017–2018 U.S. reset</h3><div class="body">The Tax Cuts &amp; Jobs Act — a 21% rate, the move toward territorial taxation, and new tools: DDR, FDII, and GILTI.</div></div>
+  </div>
+  <div class="note-strip">The deck is interactive. Use <span class="kbd">→</span><span class="kbd">←</span> to move, and operate every tool directly inside its slide — no setup, no code, just sliders and buttons.</div>
+</section>
+
+<!-- ===== SLIDE 3 · DIVIDER 15.1 ===== -->
+<section class="slide divider" data-section="15.1 · Tax Principles & Practices">
+  <div class="center-block">
+    <div class="dnum">15.1</div>
+    <div class="eyebrow" style="margin-top:6px">Part One</div>
+    <h1 class="head">Tax Principles &amp; Practices</h1>
+    <div class="lede">Before any strategy, two foundations: the ethics of compliance, and the question of which incomes a country may reach.</div>
+    <div class="chips">
+      <span class="pill"><span class="dot"></span>Tax morality &amp; neutrality</span>
+      <span class="pill"><span class="dot"></span>Worldwide vs. territorial</span>
+      <span class="pill"><span class="dot"></span>Treaties &amp; CFCs</span>
+      <span class="pill"><span class="dot"></span>Direct &amp; indirect taxes</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 4 · PRIMARY OBJECTIVE + QUOTE ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="row fill" style="gap:40px">
+    <div class="col" style="flex:1.1;justify-content:center">
+      <div class="eyebrow">The Single Objective</div>
+      <h2 class="head" style="max-width:16ch">Minimize the worldwide tax burden</h2>
+      <div class="lede">Multinational tax planning has one clear goal: <strong>minimize the firm's worldwide tax burden — total taxes paid globally.</strong></div>
+      <div class="card" style="margin-top:22px;border-left:3px solid var(--gold)">
+        <div class="body"><strong class="gold">But never let the tax tail wag the dog.</strong> Decisions must rest on the economic fundamentals of the business — not on convoluted structures built purely to cut tax.</div>
+      </div>
+    </div>
+    <div class="col" style="flex:1;justify-content:center;border-left:1px solid var(--line-soft);padding-left:40px">
+      <div class="quote">"There is nothing sinister in so arranging one's affairs as to keep taxes as low as possible… nobody owes any public duty to pay more than the law demands."
+        <cite>— Judge Learned Hand, Commissioner v. Newman (1947)</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 5 · TAX MORALITY ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="eyebrow">Foundational Principle · 1 of 2</div>
+  <h2 class="head">Tax Morality</h2>
+  <div class="lede" style="max-width:74ch">The decision to comply with tax laws — or not — is <strong>tax morality</strong>. The MNE must choose: full disclosure, or "when in Rome, do as the Romans do."</div>
+  <div class="grid3" style="margin-top:24px">
+    <div class="card"><h3 style="color:var(--good)">Full disclosure</h3><div class="body">Given their local prominence, <strong>most MNEs disclose fully</strong> to tax authorities. Visibility makes the cost of getting caught very high.</div></div>
+    <div class="card"><h3 style="color:var(--warn)">Competitive pressure</h3><div class="body">Some firms fear their position erodes if they don't avoid tax to the same degree as <strong>local competitors</strong> who routinely under-comply.</div></div>
+    <div class="card"><h3 style="color:var(--lapis-glow)">The rising debate</h3><div class="body">The digital economy and valuable IP fuel calls for firms to be more than "compliant" — to <strong>pay their fair share</strong>. Reputations of Google &amp; Apple have taken hits.</div></div>
+  </div>
+  <div class="note-strip">There is no prescriptive answer: business ethics are partly a function of cultural heritage and historical development.</div>
+</section>
+
+<!-- ===== SLIDE 6 · TAX NEUTRALITY ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="eyebrow">Foundational Principle · 2 of 2</div>
+  <h2 class="head">Tax Neutrality &amp; Equity</h2>
+  <div class="lede" style="max-width:78ch">The ideal tax raises revenue with the fewest distortions to private decisions. <strong>Neutrality</strong> means a dollar of profit is taxed the same wherever it's earned.</div>
+  <div class="grid2" style="margin-top:22px;gap:18px">
+    <div class="card glow"><div class="cap">Two views of neutrality</div>
+      <ul class="ticks">
+        <li><b>Domestic neutrality</b> — the tax on a home dollar of profit equals the tax on a foreign dollar of profit for the same firm.</li>
+        <li><b>Foreign neutrality</b> — the tax on a foreign subsidiary equals that on its <b>competitors in the same country</b>. MNEs favor this view.</li>
+      </ul>
+    </div>
+    <div class="card"><div class="cap">Neutrality ≠ Equity</div>
+      <div class="body">An <strong>equitable</strong> tax imposes the same total burden on similarly-situated taxpayers in the same jurisdiction. Under the U.S. <strong>nationality principle</strong>, the Treasury argued a foreign subsidiary sits in the same jurisdiction as a domestic one — so a foreign dollar should be taxed at the same rate <em>and time</em> as a domestic dollar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 7 · WORLDWIDE VS TERRITORIAL CONCEPT ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="eyebrow">National Tax Environments</div>
+  <h2 class="head">Two ways to claim a taxpayer</h2>
+  <div class="grid2" style="margin-top:14px;gap:20px">
+    <div class="card glow" style="border-top:3px solid var(--lapis-bright)">
+      <h3>Worldwide <span class="tiny" style="color:var(--text-faint)">(residential)</span></h3>
+      <div class="body">Taxes the <strong>income of firms incorporated here</strong>, wherever earned — home or abroad. The U.S. was the longtime example: foreign-source income historically taxed when <strong>remitted</strong> to the parent.</div>
+      <div class="formula" style="margin-top:12px">tax base = where the firm is <em>incorporated</em></div>
+    </div>
+    <div class="card glow" style="border-top:3px solid var(--gold)">
+      <h3>Territorial <span class="tiny" style="color:var(--text-faint)">(source)</span></h3>
+      <div class="body">Taxes income earned <strong>within the country's borders</strong>, regardless of where the firm is incorporated. Germany is a classic example.</div>
+      <div class="formula" style="margin-top:12px">tax base = where the income is <em>sourced</em></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:18px;gap:16px">
+    <div class="stat" style="flex:1"><div class="num">4</div><div class="lab">Countries still using a pure worldwide system: Chile, Israel, Korea, Mexico</div></div>
+    <div class="stat" style="flex:1"><div class="num">Most</div><div class="lab">OECD countries now use a territorial system — Japan &amp; the U.K. switched in 2009</div></div>
+    <div class="stat" style="flex:1"><div class="num">2017</div><div class="lab">The U.S. moved from worldwide toward territorial (covered in 15.4)</div></div>
+  </div>
+  <div class="note-strip">Neither system covers everything alone — so countries blend the two: worldwide systems also tax foreign firms <em>territorially</em> on local income.</div>
+</section>
+
+<!-- ===== SLIDE 8 · TOOL: WORLDWIDE vs TERRITORIAL ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="eyebrow">Live Tool · 1 of 10</div>
+  <h2 class="head" style="margin-bottom:10px">Worldwide vs. Territorial Simulator</h2>
+  <div class="tool">
+    <div class="tool-bar">
+      <div class="t-title"><span class="ic"></span>Same firm, two tax regimes</div>
+      <div class="t-flag">Drag the sliders · flip the regime</div>
+    </div>
+    <div class="tool-body">
+      <div class="panel left">
+        <div class="field"><div class="flab"><span>Domestic income</span><span class="fval" id="wt-dom-v">$5.0M</span></div>
+          <input type="range" id="wt-dom" min="0" max="20" step="0.5" value="5"></div>
+        <div class="field"><div class="flab"><span>Foreign income</span><span class="fval" id="wt-for-v">$5.0M</span></div>
+          <input type="range" id="wt-for" min="0" max="20" step="0.5" value="5"></div>
+        <div class="field"><div class="flab"><span>Home-country rate</span><span class="fval" id="wt-hr-v">35%</span></div>
+          <input type="range" id="wt-hr" min="0" max="45" step="1" value="35"></div>
+        <div class="field"><div class="flab"><span>Foreign (host) rate</span><span class="fval" id="wt-fr-v">12%</span></div>
+          <input type="range" id="wt-fr" min="0" max="45" step="1" value="12"></div>
+        <div style="margin-top:4px">
+          <div class="flab" style="margin-bottom:7px"><span>Home-country regime</span></div>
+          <div class="seg" id="wt-regime" style="width:100%">
+            <button class="on" data-r="ww" style="flex:1">Worldwide</button>
+            <button data-r="terr" style="flex:1">Territorial</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel wide">
+        <div class="row" style="gap:14px">
+          <div class="readout" style="flex:1"><div class="rlab">Total tax paid</div><div class="rbig gold" id="wt-tax">—</div><div class="rsub" id="wt-tax-sub">—</div></div>
+          <div class="readout" style="flex:1"><div class="rlab">Effective global rate</div><div class="rbig" id="wt-eff">—</div><div class="rsub" id="wt-eff-sub">—</div></div>
+        </div>
+        <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 22px">
+          <div class="bars" id="wt-bars"></div>
+        </div>
+        <div class="readout" id="wt-verdict" style="border-left:3px solid var(--lapis-bright)"><div class="rsub" id="wt-verdict-t" style="font-size:13px;color:var(--text)">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 9 · TAX DEFERRAL ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="row fill" style="gap:42px">
+    <div class="col" style="flex:1;justify-content:center">
+      <div class="eyebrow">The Privilege at the Heart of Strategy</div>
+      <h2 class="head">Tax Deferral</h2>
+      <div class="lede">Foreign subsidiaries pay host-country tax now. But many parent countries <strong>defer</strong> claiming additional tax on that foreign income until it is <strong>remitted</strong> to the parent.</div>
+      <div class="body" style="margin-top:18px;max-width:60ch">For U.S.-owned subsidiaries incorporated abroad, additional U.S. tax was deferred until earnings came home. Leave the profits offshore → defer the tax, perhaps indefinitely.</div>
+    </div>
+    <div class="col" style="flex:.85;justify-content:center">
+      <div class="card glow" style="border-left:3px solid var(--gold)">
+        <div class="cap">Why it matters</div>
+        <div class="body">Deferral is the lever behind tax havens, offshore cash piles, and decades of profit-positioning. If the worldwide approach were applied "to the letter," it would <strong>end the deferral privilege</strong> — which is exactly why the ability to defer has been heavily restricted over three decades.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 10 · TAX TREATIES ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="eyebrow">Reducing Double Taxation</div>
+  <h2 class="head">Tax Treaties</h2>
+  <div class="lede" style="max-width:76ch">A network of <strong>bilateral</strong> treaties — many modeled on the OECD's — defines whether one country taxes income earned by another's nationals, and at what rates.</div>
+  <div class="grid3" style="margin-top:24px">
+    <div class="card"><h3>Bilateral by design</h3><div class="body">Two signatories specify which rates apply to which income types <strong>between just those two countries</strong>.</div></div>
+    <div class="card"><h3>Permanent establishment</h3><div class="body">Treaties define what counts as a "permanent establishment" (e.g., a plant) vs. a limited presence. An <strong>exporter</strong> doesn't want its worldwide income taxed by the importing country.</div></div>
+    <div class="card"><h3>Lower withholding</h3><div class="body">Treaties typically <strong>reduce withholding tax rates</strong> between the two countries — a recurring lever in the strategies ahead.</div></div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 11 · CFC & SUBPART F ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="eyebrow">Closing the Deferral Loophole</div>
+  <h2 class="head">Controlled Foreign Corporations &amp; Subpart F</h2>
+  <div class="row" style="margin-top:12px;gap:24px">
+    <div class="col" style="flex:1.15">
+      <div class="card glow">
+        <div class="cap">What is a CFC?</div>
+        <div class="body">A <strong>controlled foreign corporation</strong> is any foreign corporation in which U.S. shareholders own <strong>more than 50%</strong> of voting power or value. The U.S. parent "controls" remittance decisions.</div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="cap">Subpart F income (taxed immediately)</div>
+        <div class="body">Created in <strong>1962</strong> to stop deferral via shell companies in tax havens. Certain undistributed income is taxed <strong>now — even if not remitted</strong> — because it is easily shifted offshore.</div>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card" style="height:100%">
+        <div class="cap">The 6 categories of Subpart F</div>
+        <ul class="ticks" style="gap:8px">
+          <li><b>Passive income</b> — dividends, interest, rents, royalties, FX &amp; commodity gains</li>
+          <li>Income from <b>insurance of U.S. risks</b></li>
+          <li><b>Financial service</b> income</li>
+          <li><b>Shipping</b> income</li>
+          <li><b>Oil-related</b> income</li>
+          <li>Certain <b>related-party</b> sales &amp; service income</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="note-strip">Exhibit 15.1: a British-Virgin-Islands holding company owning a Spanish manufacturer — pure passive income to the BVI unit is immediately taxable in the U.S. under Subpart F.</div>
+</section>
+
+<!-- ===== SLIDE 12 · TOOL: SUBPART F CLASSIFIER ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="eyebrow">Live Tool · 2 of 10</div>
+  <h2 class="head" style="margin-bottom:10px">Subpart F Income Classifier</h2>
+  <div class="tool">
+    <div class="tool-bar">
+      <div class="t-title"><span class="ic"></span>Active deferral, or passive &amp; taxed now?</div>
+      <div class="t-flag">Click each item to classify</div>
+    </div>
+    <div class="tool-body">
+      <div class="panel wide">
+        <div class="body" style="font-size:13.5px;margin-bottom:4px">A CFC earns the income below. Tap each one: is it <span class="tag active" style="padding:1px 7px">Active</span> (deferral allowed) or <span class="tag passive" style="padding:1px 7px">Subpart F</span> (taxed immediately in the U.S.)?</div>
+        <div class="classgrid" id="sf-grid"></div>
+      </div>
+      <div class="panel left">
+        <div class="readout"><div class="rlab">Your score</div><div class="rbig gold" id="sf-score">0 / 8</div><div class="rsub" id="sf-msg">Classify the items to see how Subpart F draws the line.</div></div>
+        <div class="card" style="flex:1;padding:16px 18px">
+          <div class="cap">Rule of thumb</div>
+          <div class="body" style="font-size:13px">If income is <strong>easily shifted offshore</strong> (passive returns on capital, or related-party shuffling), the U.S. taxes it <strong>now</strong>. Real operating income from making and selling to outsiders earns <strong>deferral</strong>.</div>
+        </div>
+        <button class="btn ghost sm" id="sf-reset">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 13 · TAX TYPES OVERVIEW ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="eyebrow">Classifying Taxes</div>
+  <h2 class="head">Direct vs. Indirect</h2>
+  <div class="grid2" style="margin-top:16px;gap:22px">
+    <div class="card glow" style="border-top:3px solid var(--lapis-bright)">
+      <h3>Direct taxes</h3>
+      <div class="body" style="margin-bottom:12px">Applied <strong>directly to income</strong>.</div>
+      <ul class="ticks" style="gap:8px">
+        <li><b>Corporate &amp; personal income tax</b> — a primary revenue source; rates vary widely</li>
+        <li><b>Withholding tax</b> — taken at the source on passive income paid abroad</li>
+      </ul>
+    </div>
+    <div class="card glow" style="border-top:3px solid var(--gold)">
+      <h3>Indirect taxes</h3>
+      <div class="body" style="margin-bottom:12px">Based on some <strong>other performance characteristic</strong> — usually consumption.</div>
+      <ul class="ticks" style="gap:8px">
+        <li><b>Value-added tax (VAT)</b> &amp; goods-and-service tax (GST)</li>
+        <li><b>Consumption</b> &amp; <b>excise</b> taxes; customs duties</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note-strip">A key global trend: corporate income (direct) tax rates have fallen to record lows, while indirect taxes are <span class="gold">rising</span> as a share of government revenue.</div>
+</section>
+
+<!-- ===== SLIDE 14 · DIRECT — CORPORATE RATES ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="eyebrow">Direct Taxes · Corporate Income</div>
+  <h2 class="head">A competitive race downward</h2>
+  <div class="lede" style="max-width:78ch"><strong>Statutory rates</strong> — the legal rate before deductions — have declined for over a decade. Rates became a tool of competition to attract inward investment.</div>
+  <div class="row" style="margin-top:24px;gap:16px">
+    <div class="stat" style="flex:1"><div class="num">40<span class="u">%</span></div><div class="lab">U.S. effective rate in 2017 (35% federal + state/local) — highest among 30 OECD countries shown</div></div>
+    <div class="stat" style="flex:1"><div class="num">21<span class="u">%</span></div><div class="lab">New U.S. statutory rate from 2018 — among the lowest of the group</div></div>
+    <div class="stat" style="flex:1"><div class="num">0<span class="u">%</span></div><div class="lab">Pure tax havens: Bahamas, Bermuda, Cayman Islands, UAE-style zones</div></div>
+  </div>
+  <div class="card" style="margin-top:20px;border-left:3px solid var(--gold)">
+    <div class="body">Some countries tax <strong>distributed</strong> income (often lower) differently from <strong>undistributed</strong> income (often higher) to push firms to pay out earnings — where owners then pay personal income tax.</div>
+  </div>
+  <div class="note-strip">Next slide: explore the actual 2017 corporate rates across the world — and watch the U.S. leap from worst to nearly best.</div>
+</section>
+
+<!-- ===== SLIDE 15 · TOOL: RATE EXPLORER ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="eyebrow">Live Tool · 3 of 10</div>
+  <h2 class="head" style="margin-bottom:10px">Global Corporate Tax Rate Explorer</h2>
+  <div class="tool">
+    <div class="tool-bar">
+      <div class="t-title"><span class="ic"></span>Selected countries · 2017 (Exhibit 15.2 / 15.3)</div>
+      <div class="t-flag">Sort · search · click a bar</div>
+    </div>
+    <div class="tool-body">
+      <div class="panel left">
+        <div class="field"><div class="flab"><span>Sort by</span></div>
+          <select id="rate-sort">
+            <option value="desc">Rate — high to low</option>
+            <option value="asc">Rate — low to high</option>
+            <option value="name">Country name (A–Z)</option>
+          </select></div>
+        <div class="field"><div class="flab"><span>Search</span></div>
+          <input type="text" id="rate-search" placeholder="e.g. Ireland" style="font-family:var(--sans)"></div>
+        <div style="margin-top:2px">
+          <div class="seg" id="rate-us" style="width:100%">
+            <button class="on" data-u="2017" style="flex:1">U.S. 2017 (40%)</button>
+            <button data-u="2018" style="flex:1">U.S. 2018 (21%)</button>
+          </div>
+        </div>
+        <div class="readout" id="rate-detail" style="flex:1"><div class="rlab">Selection</div><div class="rbig gold" id="rate-d-rate">12.5%</div><div class="rsub" id="rate-d-name">Ireland — click any bar to inspect. Ireland's low rate is central to the Google case ahead.</div></div>
+        <div class="legend">
+          <div class="lg"><span class="sw" style="background:var(--gold)"></span>0% haven</div>
+          <div class="lg"><span class="sw" style="background:var(--good)"></span>&lt;15%</div>
+          <div class="lg"><span class="sw" style="background:var(--lapis-bright)"></span>15–30%</div>
+          <div class="lg"><span class="sw" style="background:var(--bad)"></span>&gt;30%</div>
+        </div>
+      </div>
+      <div class="panel wide scroll" id="rate-list" style="padding-right:8px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 16 · WITHHOLDING TAX ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="row fill" style="gap:42px">
+    <div class="col" style="flex:1;justify-content:center">
+      <div class="eyebrow">Direct Taxes · At the Source</div>
+      <h2 class="head">Withholding Tax</h2>
+      <div class="lede">Passive income — <strong>dividends, interest, royalties</strong> — earned by a resident of one country inside another is normally subject to a <strong>withholding tax</strong> in that second country.</div>
+      <div class="body" style="margin-top:16px;max-width:58ch">The logic is simple: international investors won't file a return in every country where they earn a little income, so the government ensures a <strong>minimum payment</strong> by withholding at the source before the money leaves.</div>
+    </div>
+    <div class="col" style="flex:.8;justify-content:center">
+      <div class="readout" style="text-align:center;padding:30px"><div class="rlab">Typical treaty range</div><div class="rbig gold" style="font-size:46px">0% – 25%</div><div class="rsub">The subject of most bilateral tax treaties — and a recurring lever in cross-crediting and havens</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 17 · INDIRECT TAXES ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="eyebrow">Indirect Taxes</div>
+  <h2 class="head">Taxing consumption, not income</h2>
+  <div class="grid4" style="margin-top:18px">
+    <div class="card"><h3 style="font-size:15px">VAT</h3><div class="body" style="font-size:13px">A national sales tax collected at <strong>each stage of production</strong>, in proportion to value added. The EU's main indirect-tax source.</div></div>
+    <div class="card"><h3 style="font-size:15px">GST</h3><div class="body" style="font-size:13px">A VAT on most goods &amp; services. In Australia it's refunded to every party in the chain <strong>except the final consumer</strong>.</div></div>
+    <div class="card"><h3 style="font-size:15px">Consumption</h3><div class="body" style="font-size:13px">Charged when money is <strong>spent, not earned</strong>. U.S. state sales taxes are a form of consumption tax.</div></div>
+    <div class="card"><h3 style="font-size:15px">Excise</h3><div class="body" style="font-size:13px">Levied on <strong>targeted items</strong> — fuel, cigarettes, air travel. Often a flat amount, and often a deterrent.</div></div>
+  </div>
+  <div class="row" style="margin-top:20px;gap:16px">
+    <div class="card glow" style="flex:1"><div class="body">The U.S. is one of the few countries with <strong>no VAT</strong> — though most states impose sales taxes. VAT use is expanding rapidly worldwide.</div></div>
+  </div>
+  <div class="note-strip">Next: see exactly how a VAT collects tax piece-by-piece up the supply chain — yet totals to the rate on the final retail price.</div>
+</section>
+
+<!-- ===== SLIDE 18 · TOOL: VAT VISUALIZER ===== -->
+<section class="slide" data-section="15.1 · Tax Principles & Practices">
+  <div class="eyebrow">Live Tool · 4 of 10</div>
+  <h2 class="head" style="margin-bottom:10px">VAT Collection Visualizer</h2>
+  <div class="tool">
+    <div class="tool-bar">
+      <div class="t-title"><span class="ic"></span>Tax collected at every stage — totals to rate × retail price</div>
+      <div class="t-flag">Set the VAT rate</div>
+    </div>
+    <div class="tool-body">
+      <div class="panel left">
+        <div class="field"><div class="flab"><span>VAT rate</span><span class="fval" id="vat-rate-v">20%</span></div>
+          <input type="range" id="vat-rate" min="0" max="27" step="1" value="20"></div>
+        <div class="readout"><div class="rlab">Total VAT collected</div><div class="rbig gold" id="vat-total">—</div><div class="rsub" id="vat-total-sub">across the whole chain</div></div>
+        <div class="readout"><div class="rlab">Check · rate × final price</div><div class="rbig good" id="vat-check">—</div><div class="rsub">Identical — VAT is invisible double-counting; each stage only pays on the value <em>it</em> adds.</div></div>
+        <div class="card" style="flex:1;padding:14px 16px"><div class="cap">Reading the chart</div><div class="body" style="font-size:12.5px">Each bar's <span style="color:var(--lapis-glow)">blue</span> is the price passed along; the <span style="color:var(--gold)">gold</span> cap is the VAT that stage remits on its own value added.</div></div>
+      </div>
+      <div class="panel wide">
+        <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 22px">
+          <div class="bars" id="vat-bars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 19 · DIVIDER 15.2 ===== -->
+<section class="slide divider" data-section="15.2 · Multinational Tax Management">
+  <div class="center-block">
+    <div class="dnum">15.2</div>
+    <div class="eyebrow" style="margin-top:6px">Part Two</div>
+    <h1 class="head">Multinational Tax Management</h1>
+    <div class="lede">The operational goal: maximize consolidated after-tax income by minimizing the effective global tax burden — legally.</div>
+    <div class="chips">
+      <span class="pill"><span class="dot"></span>Debt allocation &amp; earnings stripping</span>
+      <span class="pill"><span class="dot"></span>Foreign tax credits</span>
+      <span class="pill"><span class="dot"></span>Transfer pricing</span>
+      <span class="pill"><span class="dot"></span>Cross-crediting · havens · inversions</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 20 · AVOIDANCE VS EVASION ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">A Critical Distinction</div>
+  <h2 class="head">Avoidance is legal. Evasion is not.</h2>
+  <div class="grid2" style="margin-top:18px;gap:22px">
+    <div class="card glow" style="border-top:3px solid var(--good)">
+      <h3 style="color:var(--good)">Tax avoidance</h3>
+      <div class="body"><strong>Legal</strong> — but extremely aggressive strategies to reduce tax far below what governments expect. Includes the use of offshore <strong>tax havens</strong>. Everything in this section is avoidance.</div>
+    </div>
+    <div class="card glow" style="border-top:3px solid var(--bad)">
+      <h3 style="color:var(--bad)">Tax evasion</h3>
+      <div class="body"><strong>Illegal.</strong> Misreporting, concealment, fraud. The line between the two is where ethics — and reputations — live.</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px;border-left:3px solid var(--gold)">
+    <div class="cap">The common thread</div>
+    <div class="body">Nearly every method works the same way: <strong>shift taxable profit toward low-tax environments</strong> while minimizing taxable income in high-tax jurisdictions. The five core practices ahead: debt allocation, foreign tax credits, transfer pricing, cross-crediting, and check-the-box.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 21 · EARNINGS STRIPPING / THIN CAP ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Practice 1 · Allocation of Debt</div>
+  <h2 class="head">Earnings Stripping</h2>
+  <div class="lede" style="max-width:78ch">Load up the high-tax subsidiary with <strong>debt</strong>. Its interest payments are deductible, "stripping" taxable earnings out of the high-tax jurisdiction.</div>
+  <div class="row" style="margin-top:22px;gap:20px">
+    <div class="card glow" style="flex:1.2">
+      <div class="cap">The brake: thin capitalization rules</div>
+      <div class="body">Host governments cap the game with minimum-equity and interest-deductibility limits. The U.S. defines thin capitalization as anything above a <strong>3:1 debt-to-equity ratio</strong>, with net interest exceeding <strong>50% of adjusted taxable income</strong>. Interest above that, paid to a related company, is <strong>not deductible</strong>.</div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="stat"><div class="num">3 : 1</div><div class="lab">Maximum debt-to-equity before "thin cap" flags apply (U.S.)</div></div>
+      <div class="stat"><div class="num">50<span class="u">%</span></div><div class="lab">Net interest as a share of adjusted taxable income — the deductibility ceiling</div></div>
+    </div>
+  </div>
+  <div class="note-strip">A side effect: these rules also limit legitimate use of debt over equity in many cases unrelated to tax.</div>
+</section>
+
+<!-- ===== SLIDE 22 · TOOL: EARNINGS STRIPPING LAB ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Live Tool · 5 of 10</div>
+  <h2 class="head" style="margin-bottom:10px">Earnings Stripping &amp; Thin-Cap Lab</h2>
+  <div class="tool">
+    <div class="tool-bar">
+      <div class="t-title"><span class="ic"></span>How much interest can you actually deduct?</div>
+      <div class="t-flag">Push the debt up — watch the cap bite</div>
+    </div>
+    <div class="tool-body">
+      <div class="panel left">
+        <div class="field"><div class="flab"><span>Subsidiary equity</span><span class="fval" id="es-eq-v">$100M</span></div>
+          <input type="range" id="es-eq" min="20" max="200" step="10" value="100"></div>
+        <div class="field"><div class="flab"><span>Related-party debt</span><span class="fval" id="es-debt-v">$300M</span></div>
+          <input type="range" id="es-debt" min="0" max="900" step="25" value="300"></div>
+        <div class="field"><div class="flab"><span>Interest rate on debt</span><span class="fval" id="es-ir-v">6%</span></div>
+          <input type="range" id="es-ir" min="2" max="12" step="0.5" value="6"></div>
+        <div class="field"><div class="flab"><span>Adjusted taxable income</span><span class="fval" id="es-ati-v">$120M</span></div>
+          <input type="range" id="es-ati" min="40" max="300" step="10" value="120"></div>
+        <div class="field"><div class="flab"><span>High-tax host rate</span><span class="fval" id="es-tr-v">30%</span></div>
+          <input type="range" id="es-tr" min="10" max="45" step="1" value="30"></div>
+      </div>
+      <div class="panel wide">
+        <div class="row" style="gap:14px">
+          <div class="readout" style="flex:1"><div class="rlab">Debt-to-equity</div><div class="rbig" id="es-de">—</div><div class="rsub" id="es-de-sub">—</div></div>
+          <div class="readout" style="flex:1"><div class="rlab">Tax shield captured</div><div class="rbig gold" id="es-shield">—</div><div class="rsub">vs. all-equity financing</div></div>
+        </div>
+        <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 22px">
+          <div class="bars" id="es-bars"></div>
+        </div>
+        <div class="readout" id="es-flag" style="border-left:3px solid var(--good)"><div class="rsub" id="es-flag-t" style="font-size:13px;color:var(--text)">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 23 · FOREIGN TAX CREDITS ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Practice 2 · Foreign Tax Credits</div>
+  <h2 class="head">Credit beats deduction</h2>
+  <div class="lede" style="max-width:80ch">To prevent double taxation, most countries grant a <strong>foreign tax credit</strong> for income taxes paid to the host country.</div>
+  <div class="grid2" style="margin-top:20px;gap:22px">
+    <div class="card glow" style="border-top:3px solid var(--gold)">
+      <h3>A credit ≠ a deduction</h3>
+      <div class="body">A <strong>$100 tax credit</strong> cuts taxes owed by the full $100. A <strong>$100 deduction</strong> only cuts taxable income by $100 — saving $100 × <em>t</em>. Credits are far more valuable, dollar-for-dollar.</div>
+      <div class="formula" style="margin-top:12px">credit = –$100 tax &nbsp;·&nbsp; deduction = –$100 × t</div>
+    </div>
+    <div class="card glow" style="border-top:3px solid var(--lapis-bright)">
+      <h3>The ceiling effect</h3>
+      <div class="body">Credits limit total tax to <strong>no more than the highest single rate</strong> across jurisdictions. Without them, stacking a 30% host tax then a 35% home tax yields a brutal <strong>54.5%</strong> effective rate.</div>
+    </div>
+  </div>
+  <div class="note-strip">VAT and sales taxes get <em>no</em> credit — they're deductible from pre-tax income as an expense instead. Next: compute it yourself.</div>
+</section>
+
+<!-- ===== SLIDE 24 · TOOL: FOREIGN TAX CREDIT CALCULATOR ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Live Tool · 6 of 10</div>
+  <h2 class="head" style="margin-bottom:10px">Foreign Tax Credit Calculator</h2>
+  <div class="tool">
+    <div class="tool-bar">
+      <div class="t-title"><span class="ic"></span>Rebuilds Exhibit 15.4 — with or without credits</div>
+      <div class="t-flag">Set rates · compare the two columns</div>
+    </div>
+    <div class="tool-body">
+      <div class="panel left">
+        <div class="field"><div class="flab"><span>Before-tax foreign income</span><span class="fval" id="ftc-inc-v">$10,000</span></div>
+          <input type="range" id="ftc-inc" min="1000" max="50000" step="1000" value="10000"></div>
+        <div class="field"><div class="flab"><span>Host-country rate</span><span class="fval" id="ftc-host-v">30%</span></div>
+          <input type="range" id="ftc-host" min="0" max="50" step="1" value="30"></div>
+        <div class="field"><div class="flab"><span>Home-country rate</span><span class="fval" id="ftc-home-v">35%</span></div>
+          <input type="range" id="ftc-home" min="0" max="50" step="1" value="35"></div>
+        <div class="field"><div class="flab"><span>Dividend withholding</span><span class="fval" id="ftc-wh-v">0%</span></div>
+          <input type="range" id="ftc-wh" min="0" max="25" step="1" value="0"></div>
+        <div class="readout" style="margin-top:2px"><div class="rlab">Effective rate · with credits</div><div class="rbig good" id="ftc-eff">—</div><div class="rsub" id="ftc-eff-sub">—</div></div>
+      </div>
+      <div class="panel wide">
+        <div class="row" style="gap:16px;flex:1">
+          <div class="card" style="flex:1;border-top:3px solid var(--bad)">
+            <div class="cap" style="color:var(--bad)">Without foreign tax credits</div>
+            <table class="calc" id="ftc-no"></table>
+          </div>
+          <div class="card" style="flex:1;border-top:3px solid var(--good)">
+            <div class="cap" style="color:var(--good)">With foreign tax credits</div>
+            <table class="calc" id="ftc-yes"></table>
+          </div>
+        </div>
+        <div class="readout" id="ftc-note" style="border-left:3px solid var(--lapis-bright)"><div class="rsub" id="ftc-note-t" style="font-size:13px;color:var(--text)">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 25 · TRANSFER PRICING INTRO ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Practice 3 · Transfer Pricing</div>
+  <h2 class="head">The first &amp; foremost lever</h2>
+  <div class="lede" style="max-width:80ch"><strong>Transfer pricing</strong> — the price on goods, services &amp; technology sold between related units — is the primary way to move funds and profit out of a subsidiary. It flows straight into cost of goods sold.</div>
+  <div class="grid2" style="margin-top:22px;gap:22px">
+    <div class="card glow"><h3>Fund-positioning effect</h3><div class="body">Charge a <strong>higher</strong> price to a subsidiary → pull funds <em>out</em> of that country. Charge a <strong>lower</strong> price → leave funds <em>in</em>. A dial for where cash sits.</div></div>
+    <div class="card glow"><h3>Income-tax effect</h3><div class="body">Set prices to <strong>maximize taxable income in low-tax countries</strong> and minimize it in high-tax ones. Same total profit — lower total tax.</div></div>
+  </div>
+  <div class="note-strip">Two more considerations beyond tax: <span class="gold">managerial evaluation</span> (whose bonus suffers?) and <span class="gold">joint-venture partners</span> (a local partner can be a "Trojan horse").</div>
+</section>
+
+<!-- ===== SLIDE 26 · TRANSFER PRICING — AIDAN ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Income-Tax Effect · Exhibit 15.5</div>
+  <h2 class="head">The Aidan example</h2>
+  <div class="lede" style="max-width:80ch">Aidan Ireland (low tax, <strong>12.5%</strong>) produces goods and sells them to Aidan Turkey (high tax, ~<strong>20%+</strong>), which sells to the market. The transfer price decides where the profit lands.</div>
+  <div class="grid2" style="margin-top:20px;gap:22px">
+    <div class="card" style="border-left:3px solid var(--good)">
+      <div class="cap">Low-markup policy</div>
+      <div class="body">Transfer price kept low → more profit stays in <strong>high-tax Turkey</strong>. Higher total tax, lower consolidated income.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--gold)">
+      <div class="cap">High-markup policy</div>
+      <div class="body">Transfer price raised → profit shifts to <strong>low-tax Ireland</strong>. In the book's case, total tax drops and consolidated income rises — sales unchanged.</div>
+    </div>
+  </div>
+  <div class="note-strip">Tax authorities know the trick. The "correct" price is an <span class="gold">arm's-length price</span> — what the same good would fetch from an unrelated customer. The burden of proof is on the firm.</div>
+</section>
+
+<!-- ===== SLIDE 27 · TOOL: TRANSFER PRICING SHIFTER ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Live Tool · 7 of 10</div>
+  <h2 class="head" style="margin-bottom:10px">Transfer Pricing Profit Shifter</h2>
+  <div class="tool">
+    <div class="tool-bar">
+      <div class="t-title"><span class="ic"></span>Move the transfer price — watch profit &amp; tax relocate</div>
+      <div class="t-flag">Drag the price · same external sale</div>
+    </div>
+    <div class="tool-body">
+      <div class="panel left">
+        <div class="field"><div class="flab"><span>Transfer price (IRL→TUR)</span><span class="fval" id="tp-price-v">€1,400k</span></div>
+          <input type="range" id="tp-price" min="1050" max="1900" step="25" value="1400"></div>
+        <div class="field"><div class="flab"><span>Ireland (producer) rate</span><span class="fval" id="tp-rlo-v">12.5%</span></div>
+          <input type="range" id="tp-rlo" min="5" max="30" step="0.5" value="12.5"></div>
+        <div class="field"><div class="flab"><span>Turkey (distributor) rate</span><span class="fval" id="tp-rhi-v">20%</span></div>
+          <input type="range" id="tp-rhi" min="5" max="40" step="0.5" value="20"></div>
+        <div class="readout"><div class="rlab">Consolidated tax</div><div class="rbig gold" id="tp-tax">—</div><div class="rsub" id="tp-tax-sub">—</div></div>
+        <div class="readout"><div class="rlab">Consolidated net income</div><div class="rbig good" id="tp-net">—</div><div class="rsub">External sale fixed at €2,000k · COGS €1,000k</div></div>
+      </div>
+      <div class="panel wide">
+        <div class="card" style="flex:1;display:flex;flex-direction:column;padding:16px 20px 12px">
+          <div class="legend" style="margin-bottom:6px">
+            <div class="lg"><span class="sw" style="background:var(--good)"></span>After-tax profit</div>
+            <div class="lg"><span class="sw" style="background:var(--bad)"></span>Tax paid</div>
+            <div class="lg" style="margin-left:auto;color:var(--text-faint)">Bar height = pre-tax taxable income</div>
+          </div>
+          <div class="stackwrap" id="tp-stacks"></div>
+        </div>
+        <div class="readout" id="tp-verdict" style="border-left:3px solid var(--lapis-bright)"><div class="rsub" id="tp-verdict-t" style="font-size:13px;color:var(--text)">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 28 · TP MANAGERIAL & JV ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Transfer Pricing · The Human Cost</div>
+  <h2 class="head">When the winner looks like a loser</h2>
+  <div class="grid2" style="margin-top:16px;gap:22px">
+    <div class="card glow">
+      <h3>Managerial incentives &amp; evaluation</h3>
+      <div class="body">When headquarters sets the transfer price, the <strong>high-tax subsidiary's reported profit collapses</strong> — even though it "sacrificed" for the whole. Should its managers lose bonuses for sub-par numbers they didn't cause? Decentralized profit centers lose their meaning.</div>
+      <div class="tiny" style="margin-top:12px">Distorts: tariffs, FX exposure, liquidity ratios, operating efficiency, payout ratios, internal growth rate.</div>
+    </div>
+    <div class="card glow" style="border-left:3px solid var(--bad)">
+      <h3>The joint-venture "Trojan horse"</h3>
+      <div class="body">Serving <strong>local minority stockholders</strong> by maximizing local profit can be sub-optimal for the MNE. The conflict is often irreconcilable — and a disgruntled local partner may <strong>report the transfer-pricing policy to the authorities</strong>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 29 · CROSS-CREDITING ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Practice 4 · Cross-Crediting</div>
+  <h2 class="head">Netting credits against deficits</h2>
+  <div class="lede" style="max-width:80ch">In a worldwide system, a firm can <strong>cross-credit</strong>: combine <em>excess</em> foreign tax credits (from a high-tax country) against <em>deficit</em> credits (from a low-tax country) — within the same income "basket."</div>
+  <div class="grid2" style="margin-top:20px;gap:22px">
+    <div class="card" style="border-left:3px solid var(--good)">
+      <div class="cap">Aidan Turkey · 22%</div>
+      <div class="body">Higher than Ireland's 12.5% → dividends create <strong>excess foreign tax credits</strong>. Withholding tax only enlarges the excess.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--bad)">
+      <div class="cap">Aidan Qatar · 10%</div>
+      <div class="body">Lower than Ireland's 12.5% → dividends create a <strong>deficit</strong> (extra home tax owed). Withholding shrinks, but never eliminates, the deficit.</div>
+    </div>
+  </div>
+  <div class="note-strip">The move: tune the <span class="gold">dividend payouts</span> so the excess from Turkey exactly offsets the deficit from Qatar — driving extra home-country tax toward zero.</div>
+</section>
+
+<!-- ===== SLIDE 30 · TOOL: CROSS-CREDITING BALANCER ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Live Tool · 8 of 10</div>
+  <h2 class="head" style="margin-bottom:10px">Cross-Crediting Balancer</h2>
+  <div class="tool">
+    <div class="tool-bar">
+      <div class="t-title"><span class="ic"></span>Balance excess credits against deficits (Exhibit 15.6)</div>
+      <div class="t-flag">Tune payouts · aim for net €0</div>
+    </div>
+    <div class="tool-body">
+      <div class="panel left">
+        <div class="card" style="padding:13px 15px"><div class="cap" style="margin-bottom:6px;color:var(--good)">Aidan Turkey — excess</div>
+          <div class="field"><div class="flab"><span>Dividend payout</span><span class="fval" id="cc-tp-v">100%</span></div>
+            <input type="range" id="cc-tp" min="0" max="100" step="5" value="100"></div>
+          <div class="tiny" style="margin-top:6px">€1,000k income · 22% corp · 5% withholding</div>
+        </div>
+        <div class="card" style="padding:13px 15px"><div class="cap" style="margin-bottom:6px;color:var(--bad)">Aidan Qatar — deficit</div>
+          <div class="field"><div class="flab"><span>Dividend payout</span><span class="fval" id="cc-qp-v">100%</span></div>
+            <input type="range" id="cc-qp" min="0" max="100" step="5" value="100"></div>
+          <div class="tiny" style="margin-top:6px">€1,000k income · 10% corp · 2% withholding</div>
+        </div>
+        <button class="btn gold sm" id="cc-auto">Auto-balance to €0</button>
+      </div>
+      <div class="panel wide">
+        <div class="row" style="gap:14px">
+          <div class="readout" style="flex:1"><div class="rlab">Excess (Turkey)</div><div class="rbig good" id="cc-exc">—</div></div>
+          <div class="readout" style="flex:1"><div class="rlab">Deficit (Qatar)</div><div class="rbig bad" id="cc-def">—</div></div>
+          <div class="readout" style="flex:1"><div class="rlab">Net extra Irish tax</div><div class="rbig gold" id="cc-net">—</div></div>
+        </div>
+        <div class="card" style="flex:1;display:flex;flex-direction:column;padding:16px 20px 12px">
+          <div class="legend" style="margin-bottom:4px">
+            <div class="lg"><span class="sw" style="background:var(--good)"></span>Excess credit (Turkey)</div>
+            <div class="lg"><span class="sw" style="background:var(--bad)"></span>Deficit / extra tax (Qatar)</div>
+            <div class="lg" style="margin-left:auto;color:var(--text-faint)">Balanced when bars match</div>
+          </div>
+          <div class="stackwrap" id="cc-stacks" style="align-items:flex-end"></div>
+        </div>
+        <div class="readout" id="cc-verdict" style="border-left:3px solid var(--lapis-bright)"><div class="rsub" id="cc-verdict-t" style="font-size:13px;color:var(--text)">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 31 · CHECK-THE-BOX ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Practice 5 · Check-the-Box</div>
+  <h2 class="head">Making a subsidiary "disappear"</h2>
+  <div class="lede" style="max-width:80ch">In <strong>1997</strong>, the U.S. Treasury let firms classify subsidiaries for tax just by "checking a box" on a form — a simplification that handed multinationals a powerful loophole.</div>
+  <div class="grid2" style="margin-top:20px;gap:22px">
+    <div class="card glow">
+      <h3>The disregarded entity</h3>
+      <div class="body">One box choice lets a unit <strong>vanish for tax purposes</strong> — its results simply consolidate into its parent. These combined units are called <strong>hybrid entities</strong>.</div>
+    </div>
+    <div class="card glow" style="border-left:3px solid var(--gold)">
+      <h3>The effect</h3>
+      <div class="body">Multinationals with tiered offshore ownership could once again <strong>reposition profits into low-tax environments</strong> and gain essentially <strong>permanent deferral</strong>. The 2007 "look-through rules" codified the treatment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 32 · TAX HAVENS ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Offshore Financial Centers</div>
+  <h2 class="head">What makes a tax haven</h2>
+  <div class="lede" style="max-width:76ch">Tax-haven subsidiaries — "international offshore financial centers" — exist to hold corporate funds awaiting reinvestment or repatriation, deferring the parent-country tax.</div>
+  <div class="grid4" style="margin-top:22px">
+    <div class="card"><h3 style="font-size:14.5px">Low tax</h3><div class="body" style="font-size:12.5px">Low tax on foreign income, low dividend withholding to the parent.</div></div>
+    <div class="card"><h3 style="font-size:14.5px">Stable currency</h3><div class="body" style="font-size:12.5px">Easy conversion in and out — often via eurocurrencies.</div></div>
+    <div class="card"><h3 style="font-size:14.5px">Financial services</h3><div class="body" style="font-size:12.5px">Good communications, qualified professionals, reputable banks.</div></div>
+    <div class="card"><h3 style="font-size:14.5px">Stable government</h3><div class="body" style="font-size:12.5px">Encourages foreign-owned financial &amp; service facilities.</div></div>
+  </div>
+  <div class="card" style="margin-top:20px;border-left:3px solid var(--gold)"><div class="body">The haven subsidiary owns the operating subsidiaries; all fund transfers route through it. The parent-country tax is deferred until the haven itself pays a dividend home — which can be <strong>postponed indefinitely</strong> while operations keep growing.</div></div>
+</section>
+
+<!-- ===== SLIDE 33 · BEPS ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="row fill" style="gap:42px">
+    <div class="col" style="flex:1.1;justify-content:center">
+      <div class="eyebrow">The Global Response</div>
+      <h2 class="head">Base Erosion &amp; Profit Shifting</h2>
+      <div class="lede"><strong>BEPS</strong> — the G20 &amp; OECD action plan to stop aggressive profit-shifting. Crucially, it doesn't target illegal activity; most repositioning is <strong>legal</strong>. The aim is to rewrite tax laws to <strong>reassert taxing power</strong>.</div>
+    </div>
+    <div class="col" style="flex:1;justify-content:center">
+      <div class="card glow" style="border-left:3px solid var(--bad)">
+        <div class="cap">The unlevel playing field</div>
+        <div class="body">Amazon, Apple, Microsoft and others generate huge global profits while paying little corporate tax anywhere — even as traditional manufacturers pay effective rates in the high 20s to low 30s. Firms that <strong>can't move products and IP digitally</strong> see the system as biased against them.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 34 · CORPORATE INVERSION ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Changing Your Tax Home</div>
+  <h2 class="head">Corporate Inversion</h2>
+  <div class="lede" style="max-width:80ch">A firm changes its <strong>country of incorporation</strong> — reincorporating in a lower-tax, usually territorial, jurisdiction. Operations and HQ may be unchanged; only the legal home moves.</div>
+  <div class="grid2" style="margin-top:18px;gap:22px">
+    <div class="card glow"><div class="cap">The "naked inversion"</div><div class="body">A U.S. firm and its Bermuda subsidiary swap shares — the U.S. company becomes the subsidiary of a Bermudian parent. Popular in the late 1990s until the <strong>American Jobs Creation Act of 2004</strong>.</div></div>
+    <div class="col">
+      <div class="stat"><div class="num">80<span class="u">%</span></div><div class="lab"><b>The 80% rule:</b> if old shareholders still own ≥80%, the firm is still taxed as a U.S. company</div></div>
+      <div class="stat"><div class="num">60<span class="u">%</span></div><div class="lab"><b>The 60% rule:</b> at ≥60% but &lt;80%, no tax credits on the "toll taxes" of transferring assets — killing many inversions</div></div>
+    </div>
+  </div>
+  <div class="note-strip">"These expropriations aren't illegal. But they're sure immoral." — Senator Charles E. Grassley, 2002.</div>
+</section>
+
+<!-- ===== SLIDE 35 · THREE TYPES OF INVERSION ===== -->
+<section class="slide" data-section="15.2 · Multinational Tax Management">
+  <div class="eyebrow">Three Routes Today</div>
+  <h2 class="head">How inversions still happen</h2>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card"><div class="cap">Route 1</div><h3>Substantial business presence</h3><div class="body">Allowed where the firm has <strong>≥25% of assets, income &amp; employees</strong> in the new country. This rarely includes a traditional tax haven.</div></div>
+    <div class="card"><div class="cap">Route 2</div><h3>Merge with a larger foreign firm</h3><div class="body">The U.S. side ends up a <strong>minority (&lt;50%)</strong> of the combined entity, incorporated abroad. E.g., Pride (U.S.) + Ensco (UK), 2011.</div></div>
+    <div class="card"><div class="cap">Route 3</div><h3>Merge with a smaller foreign firm</h3><div class="body">Old U.S. owners keep control (fails the 80% rule), but the new home is low-tax. E.g., Eaton (U.S.) + Cooper (Ireland), 2012.</div></div>
+  </div>
+  <div class="card" style="margin-top:18px;border-left:3px solid var(--gold)"><div class="body">The 2015 flashpoint: the U.S. moved aggressively to halt the <strong>$150B Pfizer–Allergan</strong> merger, imposing rules that made it impossible for Pfizer to be treated as a foreign company.</div></div>
+</section>
+
+<!-- ===== SLIDE 36 · DIVIDER 15.3 ===== -->
+<section class="slide divider" data-section="15.3 · Global Tax Competitiveness">
+  <div class="center-block">
+    <div class="dnum">15.3</div>
+    <div class="eyebrow" style="margin-top:6px">Part Three</div>
+    <h1 class="head">Global Tax Competitiveness</h1>
+    <div class="lede">Three forces reshape the environment: a booming digital economy, governments competing for investment, and the scramble to replace lost revenue.</div>
+    <div class="chips">
+      <span class="pill"><span class="dot"></span>Where is a taxable event?</span>
+      <span class="pill"><span class="dot"></span>Competing on tax</span>
+      <span class="pill"><span class="dot"></span>Sources of revenue</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 37 · DIGITAL ECONOMY ===== -->
+<section class="slide" data-section="15.3 · Global Tax Competitiveness">
+  <div class="eyebrow">Force One</div>
+  <h2 class="head">The Digital Economy</h2>
+  <div class="lede" style="max-width:80ch">Where does a taxable transaction <em>happen</em>? A factory is physically observable. Digital services are not — and that breaks the traditional rules.</div>
+  <div class="card glow" style="margin-top:20px;border-left:3px solid var(--gold)">
+    <div class="cap">Google in Britain — the textbook example</div>
+    <div class="body">Google's UK operations are booked in <strong>Ireland</strong> (low tax), while customers sit in <strong>England</strong> (higher tax). A "consultant" visits London; the customer then buys <em>online from the Irish business</em>. Result: hundreds of millions in UK business, few UK tax liabilities.</div>
+  </div>
+  <div class="row" style="margin-top:18px;gap:16px">
+    <div class="stat" style="flex:1"><div class="num">2015</div><div class="lab">The EU shifted B2C digital-service VAT to the <b>country of the customer</b>, not the supplier</div></div>
+    <div class="card glow" style="flex:1.4"><div class="body">The emerging fix worldwide: redefine the location of a taxable transaction <strong>from the country of the supplier to the country of the buyer</strong>.</div></div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 38 · COUNTRY COMPETITIVENESS ===== -->
+<section class="slide" data-section="15.3 · Global Tax Competitiveness">
+  <div class="eyebrow">Force Two · Competing on Tax</div>
+  <h2 class="head">"Tax shopping" is real</h2>
+  <div class="lede" style="max-width:80ch">When healthy profits are only 8–9% of sales but corporate rates span 12–40%, the choice of jurisdiction matters enormously. Governments compete on labor, infrastructure, regulation — and tax.</div>
+  <div class="card glow" style="margin-top:20px">
+    <div class="cap">A CEO's advice to the U.S. Senate</div>
+    <div class="quote" style="font-size:20px">"Lower the corporate rate as much as you can, make the tax base as broad as you can, and move to a territorial system as quickly as you can."
+      <cite>— Mike Duke, Walmart CEO, Senate Finance Committee, 2011</cite>
+    </div>
+  </div>
+  <div class="note-strip">The Tax Foundation's <span class="gold">International Tax Competitiveness Index</span> (Exhibit 15.8) ranks systems — Estonia tops it; a worldwide regime is a clear burden.</div>
+</section>
+
+<!-- ===== SLIDE 39 · TAX SOURCES ===== -->
+<section class="slide" data-section="15.3 · Global Tax Competitiveness">
+  <div class="eyebrow">Force Three · Sources of Revenue</div>
+  <h2 class="head">Governments need the money</h2>
+  <div class="lede" style="max-width:80ch">Countries raise revenue very differently. The surprise: <strong>corporate tax is only a minor source</strong> for both the U.S. and the OECD average.</div>
+  <div class="row" style="margin-top:18px;gap:24px">
+    <div class="col" style="flex:1.2;justify-content:center">
+      <table class="info">
+        <tr><th>Source</th><th>United States</th><th>OECD avg</th></tr>
+        <tr><td>Individual income</td><td>37.7%</td><td>24.5%</td></tr>
+        <tr><td>Consumption (VAT)</td><td>17.4%</td><td>32.8%</td></tr>
+        <tr><td>Social insurance</td><td>24.1%</td><td>26.2%</td></tr>
+        <tr><td>Corporate</td><td class="gold">~8%</td><td class="gold">~9%</td></tr>
+      </table>
+    </div>
+    <div class="col" style="flex:1;justify-content:center">
+      <div class="card glow"><div class="body">The U.S. leans heavily on <strong>individual income tax</strong>; the OECD leans on <strong>consumption (VAT)</strong>. Many less-developed countries skip personal income tax entirely — collection is too hard.</div></div>
+      <div class="card" style="border-left:3px solid var(--gold)"><div class="body">The consensus: the world will keep <strong>shifting toward indirect / consumption taxes</strong> in the years ahead.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 40 · DIVIDER 15.4 ===== -->
+<section class="slide divider" data-section="15.4 · U.S. Tax Reform 2017–2018">
+  <div class="center-block">
+    <div class="dnum">15.4</div>
+    <div class="eyebrow" style="margin-top:6px">Part Four</div>
+    <h1 class="head">The 2017–2018 U.S. Reset</h1>
+    <div class="lede">The Tax Cuts &amp; Jobs Act — the most significant change to U.S. corporate taxation since 1986, moving the U.S. toward a territorial system. Effects expected to be "seismic."</div>
+    <div class="chips">
+      <span class="pill"><span class="dot"></span>21% rate</span>
+      <span class="pill"><span class="dot"></span>Participation exemption (DDR)</span>
+      <span class="pill"><span class="dot"></span>FDII</span>
+      <span class="pill"><span class="dot"></span>GILTI minimum tax</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 41 · US CORPORATE INCOME ===== -->
+<section class="slide" data-section="15.4 · U.S. Tax Reform 2017–2018">
+  <div class="eyebrow">Taxation of Corporate Income</div>
+  <h2 class="head">Four big provisions</h2>
+  <div class="grid2" style="margin-top:14px;gap:18px">
+    <div class="card glow"><div class="cap">Rate cut</div><h3>21% statutory</h3><div class="body">Effective rate (with state/local) drops to <strong>25.8%</strong> from 38.9% — the relevant figure for cross-country comparison.</div></div>
+    <div class="card glow"><div class="cap">Interest deductibility</div><h3>Capped at 30%</h3><div class="body">Net interest deduction limited to <strong>30% of EBITDA</strong> through 2022, then 30% of EBIT. Heavily-indebted firms lose part of the shield.</div></div>
+    <div class="card glow"><div class="cap">Transition tax</div><h3>15.5% / 8%</h3><div class="body">A one-time <strong>deemed repatriation</strong> on past offshore profits: 15.5% on cash, 8% on non-cash — owed whether or not the cash actually comes home.</div></div>
+    <div class="card glow"><div class="cap">Full depreciation</div><h3>Expense it now</h3><div class="body">2018–2022: deduct the <strong>entire</strong> cost of equipment immediately (tax accounting only — reported earnings unaffected).</div></div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 42 · FOREIGN SOURCE INCOME ===== -->
+<section class="slide" data-section="15.4 · U.S. Tax Reform 2017–2018">
+  <div class="eyebrow">Taxation of Foreign-Source Income</div>
+  <h2 class="head">The participation exemption</h2>
+  <div class="lede" style="max-width:80ch">Deferral-until-repatriation gives way to a new system. Three pieces matter alongside GILTI:</div>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card"><div class="cap">DDR</div><h3 style="font-size:15px">Dividends Received Deduction</h3><div class="body" style="font-size:13px">A <strong>100% deduction</strong> on dividends from foreign subsidiaries — the "participation exemption." Foreign earnings paid home aren't taxed beyond host-country tax. This is the move toward <strong>territorial</strong>.</div></div>
+    <div class="card"><div class="cap">Undeclared earnings</div><h3 style="font-size:15px">Deemed dividends</h3><div class="body" style="font-size:13px">Earnings not paid out are taxed as <strong>deemed dividends</strong> now, grossed-up and credited against the 21% rate. With global effective rates under 23%, little extra U.S. tax results.</div></div>
+    <div class="card"><div class="cap">FDII</div><h3 style="font-size:15px">Foreign-Derived Intangible Income</h3><div class="body" style="font-size:13px">Income from selling IP/property or services to <strong>foreign persons for use abroad</strong> is taxed at a favorable <strong>10.5%</strong> — a carrot to keep IP in the U.S.</div></div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 43 · GILTI ===== -->
+<section class="slide" data-section="15.4 · U.S. Tax Reform 2017–2018">
+  <div class="eyebrow">The Minimum Tax</div>
+  <h2 class="head">GILTI — Global Intangible Low-Taxed Income</h2>
+  <div class="lede" style="max-width:82ch">A new category that sets a <strong>minimum current tax</strong> on foreign income, anywhere in the world — aimed squarely at IP parked in low-tax units and hybrid entities.</div>
+  <div class="grid2" style="margin-top:18px;gap:22px">
+    <div class="card glow">
+      <div class="cap">The mechanism</div>
+      <div class="body">Any return <strong>above 10% on tangible assets (QBAI)</strong> is treated as intangible income and taxed currently. Since these units hold few tangible assets, <strong>nearly all their return</strong> becomes taxable.</div>
+      <div class="formula" style="margin-top:12px">GILTI = foreign income − 10% × tangible assets</div>
+    </div>
+    <div class="card glow" style="border-left:3px solid var(--gold)">
+      <div class="cap">The effective rate</div>
+      <div class="body">Start at 21% → with the deduction it's <strong>10.5%</strong>. Foreign tax credits are <strong>capped at 80%</strong>, pushing the effective GILTI rate to <strong>13.125%</strong>. <span class="tiny">("Yeah, we know.")</span></div>
+    </div>
+  </div>
+  <div class="note-strip">Above a 13.125% foreign rate, the 80% credit fully covers the U.S. minimum — no residual U.S. tax. Try it next.</div>
+</section>
+
+<!-- ===== SLIDE 44 · TOOL: GILTI MINIMUM TAX CALCULATOR ===== -->
+<section class="slide" data-section="15.4 · U.S. Tax Reform 2017–2018">
+  <div class="eyebrow">Live Tool · 9 of 10</div>
+  <h2 class="head" style="margin-bottom:10px">GILTI Minimum-Tax Calculator</h2>
+  <div class="tool">
+    <div class="tool-bar">
+      <div class="t-title"><span class="ic"></span>Park profit in a low-tax unit — see the U.S. top-up appear</div>
+      <div class="t-flag">Floor = 13.125%</div>
+    </div>
+    <div class="tool-body">
+      <div class="panel left">
+        <div class="field"><div class="flab"><span>Foreign-unit income</span><span class="fval" id="gilti-fi-v">$100M</span></div>
+          <input type="range" id="gilti-fi" min="10" max="400" step="10" value="100"></div>
+        <div class="field"><div class="flab"><span>Tangible assets (QBAI)</span><span class="fval" id="gilti-qbai-v">$50M</span></div>
+          <input type="range" id="gilti-qbai" min="0" max="400" step="10" value="50"></div>
+        <div class="field"><div class="flab"><span>Foreign tax rate</span><span class="fval" id="gilti-fr-v">5%</span></div>
+          <input type="range" id="gilti-fr" min="0" max="30" step="0.5" value="5"></div>
+        <div class="readout"><div class="rlab">GILTI base (taxed now)</div><div class="rbig gold" id="gilti-base">—</div><div class="rsub" id="gilti-base-sub">income above 10% return on tangible assets</div></div>
+        <div class="readout" style="margin-top:2px"><div class="rlab">Effective rate on GILTI</div><div class="rbig" id="gilti-eff">—</div><div class="rsub" id="gilti-eff-sub">—</div></div>
+      </div>
+      <div class="panel wide">
+        <div class="card" style="padding:12px 18px;flex:none">
+          <div class="cap">The computation</div>
+          <table class="calc tight" id="gilti-tbl"></table>
+        </div>
+        <div class="card" style="flex:1;display:flex;flex-direction:column;padding:13px 18px 11px;min-height:0;overflow:hidden">
+          <div class="legend" style="margin-bottom:8px">
+            <div class="lg"><span class="sw" style="background:var(--lapis-bright)"></span>Foreign tax paid</div>
+            <div class="lg"><span class="sw" style="background:var(--gold)"></span>U.S. top-up</div>
+            <div class="lg" style="margin-left:auto;color:var(--text-faint)">share of GILTI · track = 25%</div>
+          </div>
+          <div class="bars" id="gilti-bars" style="gap:11px"></div>
+        </div>
+        <div class="readout" id="gilti-verdict" style="border-left:3px solid var(--gold);flex:none"><div class="rsub" id="gilti-verdict-t" style="font-size:12.5px;color:var(--text);line-height:1.4">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 45 · DIVIDER · MINI-CASE ===== -->
+<section class="slide divider" data-section="Mini-Case · The Google Tax">
+  <div class="center-block">
+    <div class="dnum" style="font-size:120px">Mini-Case</div>
+    <div class="eyebrow" style="margin-top:6px">Putting it all together</div>
+    <h1 class="head">The Google Tax</h1>
+    <div class="lede" style="max-width:74ch">Every tool you just used — transfer pricing, havens, cross-crediting, the permanent-establishment rule — converges in one famous structure. Plus Apple's near-identical play and the G7's answer.</div>
+    <div class="chips">
+      <span class="pill"><span class="dot"></span>Permanent establishment</span>
+      <span class="pill"><span class="dot" style="background:var(--gold)"></span>Double Irish Dutch Sandwich</span>
+      <span class="pill"><span class="dot"></span>The 15% global minimum</span>
+    </div>
+    <div class="quote" style="font-size:18px;margin-top:30px;max-width:78ch">"It's called capitalism. We are proudly capitalistic… I am very proud of the structure that we set up. We did it based on the incentives that the governments offered us to operate."
+      <cite>Eric Schmidt, Chairman, Google — 2012</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 46 · DIGITAL BASICS + PE ===== -->
+<section class="slide" data-section="Mini-Case · The Google Tax">
+  <div class="eyebrow">Why Digital Breaks the Rules</div>
+  <h2 class="head">Two moving parts: the IP and the sale</h2>
+  <div class="grid2" style="margin-top:16px;gap:22px">
+    <div class="card glow">
+      <div class="cap">1 · Intellectual property</div>
+      <div class="body">IP can be <strong>sold and licensed between subsidiaries of the same company</strong> — at whatever price or royalty rate the firm picks. In Google's case: very high prices, very high rates, draining profit toward the IP owner.</div>
+    </div>
+    <div class="card glow">
+      <div class="cap">2 · Where the service is delivered</div>
+      <div class="body">A London "marketing leader" (<em>not</em> a salesperson, Google insisted) helps a UK customer, who then buys <strong>online from Google Ireland</strong>. The contract is signed in Ireland — so the sale is Irish.</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px;border-left:3px solid var(--gold)">
+    <div class="cap">The hinge · Permanent Establishment (PE)</div>
+    <div class="body">Firms are taxed not on "where they do business" but on <strong>where they finalize the deal with the customer</strong>. Keep the contract-signing in Ireland and the UK office never becomes a taxable "permanent establishment." An estimated <strong>75% of the top 50</strong> U.S. software/Internet/hardware firms use similar PE structures.</div>
+  </div>
+  <div class="note-strip">Reuters analysis: for 2006–2011 Google booked roughly <span class="gold">$18B</span> in UK revenue and paid about <span class="gold">$16M</span> in UK tax.</div>
+</section>
+
+<!-- ===== SLIDE 47 · DOUBLE IRISH STRUCTURE ===== -->
+<section class="slide" data-section="Mini-Case · The Google Tax">
+  <div class="eyebrow">The Structure · Exhibit B</div>
+  <h2 class="head">The Double Irish Dutch Sandwich</h2>
+  <div class="lede" style="max-width:84ch">Two Irish companies split the job: <strong>one owns the IP</strong>, the other <strong>books the sales</strong>. A Dutch conduit sits between them, and a quirk of Irish law lets the IP owner be "managed" from Bermuda — so its profits are taxed nowhere.</div>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card"><div class="cap">The two Irish units</div><div class="body" style="font-size:13.5px">All EU sales route through <strong>Google Ireland Ltd</strong> (12.5%). All IP — and the royalties it earns worldwide — sits in <strong>Google Ireland Holdings</strong>.</div></div>
+    <div class="card"><div class="cap">The Bermuda quirk</div><div class="body" style="font-size:13.5px">Irish law taxes a company where it's <strong>controlled</strong>. Manage Ireland Holdings from <strong>Bermuda</strong> — which doesn't tax foreign-source income — and the tax bill goes to zero.</div></div>
+    <div class="card"><div class="cap">The Dutch slice</div><div class="body" style="font-size:13.5px">Routing royalties through a <strong>Netherlands</strong> conduit exploits EU bilateral treaties to avoid withholding tax — the "sandwich" layer between the two Irish breads.</div></div>
+  </div>
+  <div class="note-strip">Ireland revoked the Double Irish in 2015 (wind-down by 2020); Google said 2019 was its last year using it. Next slide: <span class="gold">walk the money through it, step by step.</span></div>
+</section>
+
+<!-- ===== SLIDE 48 · TOOL: DOUBLE IRISH FLOW VISUALIZER ===== -->
+<section class="slide" data-section="Mini-Case · The Google Tax">
+  <div class="eyebrow">Live Tool · 10 of 10</div>
+  <h2 class="head" style="margin-bottom:10px">Double Irish Dutch Sandwich — Flow Walk-Through</h2>
+  <div class="tool">
+    <div class="tool-bar">
+      <div class="t-title"><span class="ic"></span>Step through the money trail — watch each hop light up</div>
+      <div class="t-flag" id="di-step">Step 1 / 6</div>
+    </div>
+    <div class="tool-body" style="flex-direction:column;gap:14px">
+      <div class="card" style="flex:1;min-height:0;padding:10px 14px;display:flex">
+        <svg class="flowsvg" id="di-svg" viewBox="0 0 1160 360" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--text-faint)"></path>
+            </marker>
+            <marker id="arrowlit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--gold)"></path>
+            </marker>
+          </defs>
+
+          <!-- edges (drawn first, under nodes) -->
+          <path class="fedge" id="di-e0" d="M110,300 C 250,300 320,210 430,196"></path>
+          <path class="fedge" id="di-e1" d="M205,60 L 320,60"></path>
+          <path class="fedge" id="di-e2" d="M405,86 C 470,120 480,150 510,168"></path>
+          <path class="fedge" id="di-e3" d="M700,196 L 760,196"></path>
+          <path class="fedge" id="di-e4" d="M945,196 C 1000,196 1010,196 1018,180 L 1018,120 C 1018,96 1000,90 950,90 L 700,170"></path>
+
+          <!-- edge captions -->
+          <text class="fsub" x="250" y="48" id="di-c1">sales booked here</text>
+          <text class="fsub" x="430" y="120" id="di-c2" fill="var(--gold-soft)">Double Irish</text>
+          <text class="fsub" x="715" y="186" id="di-c3" fill="var(--gold-soft)">Dutch Sandwich</text>
+          <text class="fsub" x="150" y="250" id="di-c0">assigns IP</text>
+
+          <!-- nodes -->
+          <g class="fnode">
+            <rect id="di-n-sales" x="20" y="30" width="185" height="60" rx="12" fill="rgba(74,84,232,0.16)" stroke="var(--line)" stroke-width="1.4"></rect>
+            <text class="flabel" x="112" y="56" text-anchor="middle">Google's European</text>
+            <text class="flabel" x="112" y="74" text-anchor="middle">Sales (customers)</text>
+          </g>
+          <g class="fnode">
+            <rect id="di-n-irl-l" x="320" y="30" width="185" height="60" rx="12" fill="rgba(59,203,145,0.12)" stroke="var(--line)" stroke-width="1.4"></rect>
+            <text class="flabel" x="412" y="56" text-anchor="middle">Google Ireland Ltd</text>
+            <text class="fsub" x="412" y="74" text-anchor="middle">books EU sales · 12.5%</text>
+          </g>
+          <g class="fnode">
+            <rect id="di-n-us" x="20" y="270" width="185" height="60" rx="12" fill="rgba(74,84,232,0.16)" stroke="var(--line)" stroke-width="1.4"></rect>
+            <text class="flabel" x="112" y="296" text-anchor="middle">Google (U.S.)</text>
+            <text class="fsub" x="112" y="314" text-anchor="middle">R&amp;D · origin of IP</text>
+          </g>
+          <g class="fnode">
+            <rect id="di-n-irl-h" x="430" y="166" width="200" height="62" rx="12" fill="rgba(59,203,145,0.12)" stroke="var(--line)" stroke-width="1.4"></rect>
+            <text class="flabel" x="530" y="192" text-anchor="middle">Google Ireland Holdings</text>
+            <text class="fsub" x="530" y="210" text-anchor="middle">owns IP · earns royalties</text>
+          </g>
+          <g class="fnode">
+            <rect id="di-n-nl" x="760" y="166" width="185" height="62" rx="12" fill="rgba(240,169,59,0.10)" stroke="var(--line)" stroke-width="1.4"></rect>
+            <text class="flabel" x="852" y="192" text-anchor="middle">Google Netherlands</text>
+            <text class="fsub" x="852" y="210" text-anchor="middle">treaty conduit</text>
+          </g>
+          <g class="fnode">
+            <rect id="di-n-bmu" x="980" y="40" width="160" height="62" rx="12" fill="rgba(242,107,132,0.10)" stroke="var(--line)" stroke-width="1.4"></rect>
+            <text class="flabel" x="1060" y="66" text-anchor="middle">Google Bermuda</text>
+            <text class="fsub" x="1060" y="84" text-anchor="middle">0% · controls Holdings</text>
+          </g>
+        </svg>
+      </div>
+      <div class="row" style="gap:14px;align-items:stretch">
+        <div class="readout" style="flex:1;border-left:3px solid var(--gold)"><div class="rsub" id="di-desc" style="font-size:13.5px;color:var(--text);line-height:1.45">Press <b>Next ▸</b> to follow the money. Step 1: Google's R&amp;D builds the intellectual property in the United States.</div></div>
+        <div class="col" style="justify-content:center;gap:8px;flex:none">
+          <button class="btn gold" id="di-next" style="min-width:130px">Next step ▸</button>
+          <div class="row" style="gap:8px">
+            <button class="btn ghost sm" id="di-prev">◂ Back</button>
+            <button class="btn ghost sm" id="di-reset">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 49 · THE GOOGLE-TAX RESPONSES ===== -->
+<section class="slide" data-section="Mini-Case · The Google Tax">
+  <div class="eyebrow">Governments Strike Back</div>
+  <h2 class="head">Three "Google taxes" — and one global answer</h2>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card glow"><div class="cap">Australia · MAAL</div><h3 style="font-size:15px">Multinational Anti-Avoidance Law</h3><div class="body" style="font-size:13px">Targets firms that <strong>appear to divert profits</strong>, undercutting the permanent-establishment dodge.</div></div>
+    <div class="card glow"><div class="cap">United Kingdom · DPT</div><h3 style="font-size:15px">Diverted Profits Tax</h3><div class="body" style="font-size:13px">A penalty rate on profits judged to be <strong>artificially routed offshore</strong> — the original "Google tax."</div></div>
+    <div class="card glow"><div class="cap">France · DST</div><h3 style="font-size:15px">Digital Services Tax (2019)</h3><div class="body" style="font-size:13px">A <strong>3% levy on gross digital revenue</strong> (interfaces + targeted ads). The U.S. opened a Section 301 probe and threatened tariffs.</div></div>
+  </div>
+  <div class="grid2" style="margin-top:18px;gap:20px">
+    <div class="card" style="border-left:3px solid var(--good)">
+      <div class="cap">The breakthrough · G7, June 2021</div>
+      <div class="body">Agreement to pursue a <strong>global minimum corporate tax of 15%</strong>. Ireland grudgingly signed on. Narrowing rates toward 15–30% shrinks the profit-shifting prize — but only solves <em>repositioning</em>, not <em>where digital tax is owed</em>.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--gold)">
+      <div class="cap">Apple's no different</div>
+      <div class="body">99% of R&amp;D in Cupertino; chips from Austin; assembly in China; <strong>all non-U.S. sales booked through Apple Sales International in Ireland</strong>, which then pays dividends to its Irish parent — a Double Irish in hardware form.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 50 · MINI-CASE QUESTIONS ===== -->
+<section class="slide" data-section="Mini-Case · The Google Tax">
+  <div class="eyebrow">For Discussion</div>
+  <h2 class="head">Mini-case questions</h2>
+  <div class="grid2" style="margin-top:18px;gap:20px">
+    <div class="card glow"><div class="cap">Q1</div><div class="body">What makes the taxation of <strong>digital commerce</strong> so different and complicated?</div></div>
+    <div class="card glow"><div class="cap">Q2</div><div class="body">Why has it been <strong>legal</strong> for Apple and Google to structure operations to choose where profits are recorded?</div></div>
+    <div class="card glow"><div class="cap">Q3</div><div class="body">Why do analysts call the Double Irish Dutch Sandwich the result of a series of <strong>very special circumstances</strong>?</div></div>
+    <div class="card glow"><div class="cap">Q4</div><div class="body">What is the most likely <strong>future direction</strong> of digital-business taxation?</div></div>
+  </div>
+  <div class="note-strip">A throughline for all four: the law taxes <span class="gold">where a deal is finalized</span>, not where value is consumed — and digital business makes those two places easy to separate.</div>
+</section>
+
+<!-- ===== SLIDE 51 · KEY TERMS ===== -->
+<section class="slide" data-section="Reference · Key Terms">
+  <div class="eyebrow">Glossary</div>
+  <h2 class="head">Key terms at a glance</h2>
+  <div class="grid2" style="margin-top:14px;gap:10px 30px">
+    <table class="info">
+      <tr><td>Tax morality</td><td>Whether to fully disclose to local authorities, or "when in Rome…"</td></tr>
+      <tr><td>Tax neutrality</td><td>Equal tax burden on a unit of profit, home or abroad.</td></tr>
+      <tr><td>Worldwide approach</td><td>Tax a firm's income wherever earned, by country of incorporation.</td></tr>
+      <tr><td>Territorial approach</td><td>Tax only income earned inside the host country's borders.</td></tr>
+      <tr><td>Tax deferral</td><td>Postpone home-country tax on foreign income until it's repatriated.</td></tr>
+      <tr><td>CFC · Subpart F</td><td>&gt;50% U.S.-owned foreign unit; its passive income is taxed immediately.</td></tr>
+    </table>
+    <table class="info">
+      <tr><td>Foreign tax credit</td><td>Dollar-for-dollar offset for tax paid abroad — caps total at the higher rate.</td></tr>
+      <tr><td>Transfer pricing</td><td>Price on intra-firm sales; shifts profit between tax jurisdictions.</td></tr>
+      <tr><td>Earnings stripping</td><td>Loading a high-tax unit with debt to deduct interest (thin-cap limits apply).</td></tr>
+      <tr><td>Cross-crediting</td><td>Net excess credits from one country against deficits from another.</td></tr>
+      <tr><td>Tax haven</td><td>Very low rates + stable currency + financial services + stable government.</td></tr>
+      <tr><td>GILTI</td><td>U.S. minimum tax (effective 13.125%) on low-taxed foreign intangible income.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===== SLIDE 52 · SUMMARY ===== -->
+<section class="slide" data-section="Wrap-Up">
+  <div class="eyebrow">The Big Picture</div>
+  <h2 class="head">Six things to carry out of Chapter 15</h2>
+  <div class="grid2" style="margin-top:16px;gap:14px 24px">
+    <ul class="ticks">
+      <li>Tax systems split into <b>worldwide</b> vs <b>territorial</b> — and most of the OECD has moved territorial.</li>
+      <li>The MNE's goal is to <b>minimize the global effective rate</b>, legally — that's avoidance, not evasion.</li>
+      <li>The toolkit is consistent: <b>shift profit toward low-tax jurisdictions</b> via debt, transfer prices, credits, and entity choice.</li>
+    </ul>
+    <ul class="ticks">
+      <li>Credits and cross-crediting cap double taxation; <b>havens and PE rules</b> are where the aggressive value is captured.</li>
+      <li>The <b>digital economy</b> broke the "where is the sale" rule — the Double Irish was the showcase exploit.</li>
+      <li>The <b>2017 U.S. reset</b> (21%, DDR, FDII, GILTI) plus the <b>G7 15% minimum</b> are the system's response.</li>
+    </ul>
+  </div>
+  <div class="row" style="margin-top:20px;gap:14px;flex-wrap:wrap">
+    <span class="pill"><span class="dot"></span>Worldwide vs territorial</span>
+    <span class="pill"><span class="dot" style="background:var(--gold)"></span>Avoidance ≠ evasion</span>
+    <span class="pill"><span class="dot"></span>Transfer pricing &amp; credits</span>
+    <span class="pill"><span class="dot" style="background:var(--gold)"></span>GILTI &amp; the 15% floor</span>
+  </div>
+</section>
+
+<!-- ===== SLIDE 53 · REFERENCES / CLOSE ===== -->
+<section class="slide divider" data-section="Thank You">
+  <div class="center-block">
+    <div class="eyebrow">FIRE 473 · International Finance</div>
+    <h1 class="head" style="font-size:50px">Thank you</h1>
+    <div class="lede" style="max-width:70ch">Chapter 15 — Multinational Tax Management, with the mini-case <span class="gold">The Google Tax</span>. Ten live tools, one continuous story: how the world taxes, and how firms respond.</div>
+    <div class="card" style="margin-top:26px;max-width:80ch;background:var(--surface-2)">
+      <div class="cap">Source</div>
+      <div class="body" style="font-size:13.5px">Eiteman, Stonehill &amp; Moffett, <em>Multinational Business Finance</em>, 16th Global Edition — Chapter 15 &amp; Glossary. Exhibits 15.1–15.9, Mini-Case "The Google Tax" (©2021 M. H. Moffett). Figures and formulas reproduced for classroom use.</div>
+    </div>
+    <div class="row" style="margin-top:30px;align-items:flex-end;justify-content:space-between">
+      <div style="font-family:var(--serif);font-size:22px;color:#fff">Naomie Bambara</div>
+      <div class="tiny" style="text-align:right">Spring 2026 · 53 slides · 10 interactive tools</div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /#deck -->
+</div><!-- /#stage -->
+
+<div id="controls">
+  <button class="navbtn" id="prev" aria-label="Previous slide">‹</button>
+  <div id="counter">1 / 53</div>
+  <button class="navbtn" id="next" aria-label="Next slide">›</button>
+</div>
+<div id="hint">Navigate with <span class="kbd">←</span><span class="kbd">→</span> · <span class="kbd">Home</span>/<span class="kbd">End</span> jump · the tools are live — click &amp; drag</div>
+
+<script>
+/* ============================================================
+   FIRE 473 · Chapter 15 deck — master controller + 10 tools
+   Vanilla JS · DOM/SVG only · no dependencies
+   ============================================================ */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); };
+
+  /* ---------- formatters ---------- */
+  function commas(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function money(n, dp) {
+    dp = dp || 0;
+    var s = Math.abs(n).toFixed(dp);
+    var parts = s.split(".");
+    parts[0] = commas(parts[0]);
+    return (n < 0 ? "-$" : "$") + parts.join(".");
+  }
+  function moneyM(n, dp) { dp = (dp === undefined ? 1 : dp); return "$" + n.toFixed(dp) + "M"; }
+  function pct(n, dp) { dp = (dp === undefined ? 1 : dp); return n.toFixed(dp) + "%"; }
+
+  /* ---------- range fill paint ---------- */
+  function paintRange(el) {
+    var min = parseFloat(el.min), max = parseFloat(el.max), v = parseFloat(el.value);
+    var p = max > min ? ((v - min) / (max - min)) * 100 : 0;
+    el.style.setProperty("--p", p + "%");
+  }
+  function wireRanges() {
+    var rs = document.querySelectorAll('input[type=range]');
+    for (var i = 0; i < rs.length; i++) {
+      paintRange(rs[i]);
+      rs[i].addEventListener("input", function (e) { paintRange(e.target); });
+    }
+  }
+
+  /* ---------- bar helpers ---------- */
+  function bar(label, widthPct, valText, color) {
+    return '<div class="barrow"><div class="blab">' + label + '</div>' +
+      '<div class="bartrack"><div class="barfill" style="width:' + clamp(widthPct, 0, 100) + '%;background:' + color + '"></div></div>' +
+      '<div class="barval">' + valText + '</div></div>';
+  }
+
+  /* ============================================================
+     NAVIGATION + SCALING
+     ============================================================ */
+  var deck = $("deck");
+  var slides = document.querySelectorAll(".slide");
+  var total = slides.length;
+  var cur = 0;
+  for (var k = 0; k < total; k++) { if (slides[k].classList.contains("active")) { cur = k; } }
+
+  function show(i) {
+    cur = clamp(i, 0, total - 1);
+    for (var j = 0; j < total; j++) { slides[j].classList.remove("active"); }
+    slides[cur].classList.add("active");
+    var bar = $("bar"); if (bar) { bar.style.width = ((cur + 1) / total * 100) + "%"; }
+    var c = $("counter"); if (c) { c.textContent = (cur + 1) + " / " + total; }
+    var sl = $("sectlabel"); if (sl) { sl.textContent = slides[cur].getAttribute("data-section") || ""; }
+  }
+  var pv = $("prev"), nx = $("next");
+  if (pv) { pv.addEventListener("click", function () { show(cur - 1); }); }
+  if (nx) { nx.addEventListener("click", function () { show(cur + 1); }); }
+
+  document.addEventListener("keydown", function (e) {
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA" || t.isContentEditable)) { return; }
+    switch (e.key) {
+      case "ArrowRight": case "PageDown": case " ": e.preventDefault(); show(cur + 1); break;
+      case "ArrowLeft": case "PageUp": e.preventDefault(); show(cur - 1); break;
+      case "Home": e.preventDefault(); show(0); break;
+      case "End": e.preventDefault(); show(total - 1); break;
+    }
+  });
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1320, window.innerHeight / 742, 1.55);
+    if (deck) { deck.style.transform = "translate(-50%,-50%) scale(" + s + ")"; }
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  show(cur);
+
+  /* ============================================================
+     TOOL 1 · WORLDWIDE vs TERRITORIAL
+     ============================================================ */
+  (function () {
+    if (!$("wt-dom")) { return; }
+    var regime = "ww";
+    function calc() {
+      var dom = parseFloat($("wt-dom").value), fore = parseFloat($("wt-for").value);
+      var hr = parseFloat($("wt-hr").value) / 100, fr = parseFloat($("wt-fr").value) / 100;
+      $("wt-dom-v").textContent = moneyM(dom); $("wt-for-v").textContent = moneyM(fore);
+      $("wt-hr-v").textContent = pct(hr * 100, 0); $("wt-fr-v").textContent = pct(fr * 100, 0);
+      var base = dom + fore;
+      var foreignWW = fore * Math.max(hr, fr);   // credit system: topped up to home rate
+      var taxWW = dom * hr + foreignWW;
+      var taxTerr = dom * hr + fore * fr;         // foreign exempt at home
+      var active = regime === "ww" ? taxWW : taxTerr;
+      var eff = base > 0 ? active / base * 100 : 0;
+      $("wt-tax").textContent = moneyM(active, 2);
+      $("wt-tax-sub").textContent = regime === "ww" ? "worldwide regime (with foreign tax credit)" : "territorial regime (foreign income exempt)";
+      $("wt-eff").textContent = pct(eff, 1);
+      $("wt-eff-sub").textContent = "on " + moneyM(base, 1) + " of global profit";
+      var mx = Math.max(taxWW, taxTerr, 0.01);
+      $("wt-bars").innerHTML =
+        bar("Worldwide", taxWW / mx * 100, moneyM(taxWW, 2), regime === "ww" ? "var(--gold)" : "var(--lapis-bright)") +
+        bar("Territorial", taxTerr / mx * 100, moneyM(taxTerr, 2), regime === "terr" ? "var(--gold)" : "var(--lapis-bright)");
+      var v;
+      if (Math.abs(taxWW - taxTerr) < 0.001) {
+        v = "Foreign rate ≥ home rate, so the foreign income carries excess credits either way — the two regimes collect the same tax. The gap only opens when the foreign rate is lower.";
+      } else {
+        var diff = taxWW - taxTerr;
+        v = "Worldwide collects " + moneyM(diff, 2) + " more by clawing the foreign income up to the home rate. Territorial lets the firm keep the low foreign rate — exactly why firms prefer it and why the 2017 U.S. shift mattered.";
+      }
+      $("wt-verdict-t").textContent = v;
+    }
+    var seg = $("wt-regime");
+    if (seg) {
+      var btns = seg.querySelectorAll("button");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function (e) {
+          regime = e.target.getAttribute("data-r");
+          for (var m = 0; m < btns.length; m++) { btns[m].classList.remove("on"); }
+          e.target.classList.add("on");
+          calc();
+        });
+      }
+    }
+    ["wt-dom", "wt-for", "wt-hr", "wt-fr"].forEach(function (id) { $(id).addEventListener("input", calc); });
+    calc();
+  })();
+
+  /* ============================================================
+     TOOL 2 · SUBPART F CLASSIFIER
+     ============================================================ */
+  (function () {
+    if (!$("sf-grid")) { return; }
+    var items = [
+      { t: "Dividends received from holdings", truth: "passive" },
+      { t: "Interest on parked cash", truth: "passive" },
+      { t: "Royalties on licensed IP", truth: "passive" },
+      { t: "Net foreign-currency gains", truth: "passive" },
+      { t: "Manufacturing its own products for sale", truth: "active" },
+      { t: "Services to unrelated local customers", truth: "active" },
+      { t: "Retail sales in the local market", truth: "active" },
+      { t: "Operating a real factory abroad", truth: "active" }
+    ];
+    var guesses = [];
+    function render() {
+      var html = "", correct = 0;
+      for (var i = 0; i < items.length; i++) {
+        var g = guesses[i] || "none", it = items[i];
+        var border = "var(--line)", bg = "var(--ink-800)", chip = "Tap to classify", chipColor = "var(--text-faint)", mark = "";
+        if (g === "passive") {
+          chip = "Subpart F · now"; chipColor = "#ffb4c2";
+          bg = "rgba(242,107,132,0.08)"; border = "rgba(242,107,132,0.45)";
+        } else if (g === "active") {
+          chip = "Active · deferred"; chipColor = "#8de9c2";
+          bg = "rgba(59,203,145,0.07)"; border = "rgba(59,203,145,0.4)";
+        }
+        if (g !== "none") {
+          if (g === it.truth) { correct++; mark = ' <span style="color:var(--good)">✓</span>'; }
+          else { mark = ' <span style="color:var(--bad)">✗</span>'; border = "rgba(240,169,59,0.6)"; }
+        }
+        html += '<div class="citem" data-i="' + i + '" style="background:' + bg + ';border-color:' + border + '">' +
+          '<span>' + it.t + '</span>' +
+          '<span class="cstate" style="color:' + chipColor + '">' + chip + mark + '</span></div>';
+      }
+      $("sf-grid").innerHTML = html;
+      $("sf-score").textContent = correct + " / 8";
+      var msg;
+      if (correct === 8) {
+        msg = "All correct. The rule: passive, mobile income (dividends, interest, royalties, FX gains) is Subpart F — taxed in the U.S. immediately. Real operating income is active and stays deferred.";
+      } else {
+        msg = "Tap each item to mark it Subpart F (taxed now) or Active (deferred). Subpart F catches income that's easy to shift offshore.";
+      }
+      $("sf-msg").textContent = msg;
+      var cs = $("sf-grid").querySelectorAll(".citem");
+      for (var c = 0; c < cs.length; c++) {
+        cs[c].addEventListener("click", function (e) {
+          var idx = parseInt(e.currentTarget.getAttribute("data-i"), 10);
+          var cyc = { "none": "passive", "passive": "active", "active": "none" };
+          guesses[idx] = cyc[guesses[idx] || "none"];
+          render();
+        });
+      }
+    }
+    $("sf-reset").addEventListener("click", function () { guesses = []; render(); });
+    render();
+  })();
+
+  /* ============================================================
+     TOOL 3 · CORPORATE RATE EXPLORER (Exhibit 15.2)
+     ============================================================ */
+  (function () {
+    if (!$("rate-list")) { return; }
+    var data = [
+      ["Bermuda", 0], ["Cayman Islands", 0], ["Bahamas", 0], ["Bahrain", 0],
+      ["Hungary", 9], ["Montenegro", 9], ["Bulgaria", 10], ["Macedonia", 10], ["Qatar", 10],
+      ["Ireland", 12.5], ["Cyprus", 12.5], ["Hong Kong", 16.5], ["Singapore", 17], ["Switzerland", 17.77],
+      ["UK", 19], ["Poland", 19], ["Russia", 20], ["Vietnam", 20], ["Thailand", 20],
+      ["Portugal", 21], ["Sweden", 22], ["Denmark", 22], ["South Korea", 22], ["Norway", 24],
+      ["Italy", 24], ["China", 25], ["Spain", 25], ["Netherlands", 25], ["Canada", 26.5],
+      ["Luxembourg", 27.8], ["Australia", 30], ["Mexico", 30], ["India", 30], ["Japan", 30.86],
+      ["France", 33.33], ["Brazil", 34], ["Argentina", 35], ["Malta", 35],
+      ["Germany", 29.79], ["UAE", 55]
+    ];
+    var usYear = "2018";
+    function usRate() { return usYear === "2017" ? 40 : 21; }
+    function colorFor(r) {
+      if (r === 0) { return "var(--gold)"; }
+      if (r < 15) { return "var(--good)"; }
+      if (r <= 30) { return "var(--lapis-bright)"; }
+      return "var(--bad)";
+    }
+    function build() {
+      var arr = data.slice();
+      arr.push(["U.S. (" + usYear + ")", usRate()]);
+      var q = ($("rate-search").value || "").toLowerCase();
+      var sort = $("rate-sort").value;
+      arr = arr.filter(function (d) { return d[0].toLowerCase().indexOf(q) >= 0; });
+      if (sort === "asc") { arr.sort(function (a, b) { return a[1] - b[1] || a[0].localeCompare(b[0]); }); }
+      else if (sort === "name") { arr.sort(function (a, b) { return a[0].localeCompare(b[0]); }); }
+      else { arr.sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); }); }
+      var mx = 55, html = "";
+      for (var i = 0; i < arr.length; i++) {
+        var isUS = arr[i][0].indexOf("U.S.") === 0;
+        html += '<div class="barrow rate-row" data-n="' + arr[i][0] + '" data-r="' + arr[i][1] + '" style="cursor:pointer">' +
+          '<div class="blab" style="' + (isUS ? "color:var(--gold-soft);font-weight:700" : "") + '">' + arr[i][0] + '</div>' +
+          '<div class="bartrack"><div class="barfill" style="width:' + (arr[i][1] / mx * 100) + '%;background:' + colorFor(arr[i][1]) + '"></div></div>' +
+          '<div class="barval">' + arr[i][1] + "%" + '</div></div>';
+      }
+      $("rate-list").innerHTML = html;
+      var rows = $("rate-list").querySelectorAll(".rate-row");
+      for (var r = 0; r < rows.length; r++) {
+        rows[r].addEventListener("click", function (e) {
+          var el = e.currentTarget;
+          $("rate-d-rate").textContent = el.getAttribute("data-r") + "%";
+          var nm = el.getAttribute("data-n");
+          var note = nm + " — " + (parseFloat(el.getAttribute("data-r")) === 0 ? "a pure tax haven (0%)." :
+            parseFloat(el.getAttribute("data-r")) < 15 ? "among the lowest in the world — magnet for profit." :
+              parseFloat(el.getAttribute("data-r")) > 30 ? "a high-tax jurisdiction firms try to strip." : "a mid-range rate.");
+          $("rate-d-name").textContent = note;
+        });
+      }
+    }
+    var seg = $("rate-us");
+    if (seg) {
+      var btns = seg.querySelectorAll("button");
+      for (var b = 0; b < btns.length; b++) {
+        btns[b].addEventListener("click", function (e) {
+          usYear = e.target.getAttribute("data-u");
+          for (var m = 0; m < btns.length; m++) { btns[m].classList.remove("on"); }
+          e.target.classList.add("on");
+          build();
+        });
+      }
+    }
+    $("rate-sort").addEventListener("change", build);
+    $("rate-search").addEventListener("input", build);
+    build();
+  })();
+
+  /* ============================================================
+     TOOL 4 · VAT VISUALIZER
+     ============================================================ */
+  (function () {
+    if (!$("vat-rate")) { return; }
+    var stages = [
+      { n: "Raw materials", add: 100 },
+      { n: "Manufacturer", add: 150 },
+      { n: "Wholesaler", add: 100 },
+      { n: "Retailer", add: 150 }
+    ];
+    var finalPrice = 0; stages.forEach(function (s) { finalPrice += s.add; });
+    function calc() {
+      var rate = parseFloat($("vat-rate").value) / 100;
+      $("vat-rate-v").textContent = pct(rate * 100, 0);
+      var total = 0, html = "", mx = 0;
+      stages.forEach(function (s) { if (s.add > mx) { mx = s.add; } });
+      var mxVat = mx * rate || 0.01;
+      for (var i = 0; i < stages.length; i++) {
+        var v = stages[i].add * rate; total += v;
+        html += bar(stages[i].n + ' (+' + money(stages[i].add) + ')', v / mxVat * 100, money(v, 2), "var(--lapis-bright)");
+      }
+      $("vat-bars").innerHTML = html;
+      $("vat-total").textContent = money(total, 2);
+      $("vat-total-sub").textContent = "summed across the 4 stages";
+      $("vat-check").textContent = money(rate * finalPrice, 2);
+    }
+    $("vat-rate").addEventListener("input", calc);
+    calc();
+  })();
+
+  /* ============================================================
+     TOOL 5 · EARNINGS STRIPPING LAB
+     ============================================================ */
+  (function () {
+    if (!$("es-eq")) { return; }
+    function calc() {
+      var eq = parseFloat($("es-eq").value), debt = parseFloat($("es-debt").value);
+      var ir = parseFloat($("es-ir").value) / 100, ati = parseFloat($("es-ati").value), tr = parseFloat($("es-tr").value) / 100;
+      $("es-eq-v").textContent = moneyM(eq, 0); $("es-debt-v").textContent = moneyM(debt, 0);
+      $("es-ir-v").textContent = pct(ir * 100, 1); $("es-ati-v").textContent = moneyM(ati, 0); $("es-tr-v").textContent = pct(tr * 100, 0);
+      var de = eq > 0 ? debt / eq : 0;
+      var interest = debt * ir;
+      var cap = 0.5 * ati;
+      var disallowed = Math.max(0, interest - cap);
+      var deductible = interest - disallowed;
+      var shield = deductible * tr;
+      $("es-de").textContent = de.toFixed(2) + " : 1";
+      $("es-de").className = "rbig" + (de > 3 ? " bad" : " good");
+      $("es-de-sub").textContent = de > 3 ? "exceeds the 3:1 thin-cap threshold" : "within the 3:1 thin-cap threshold";
+      $("es-shield").textContent = moneyM(shield, 1);
+      var mx = Math.max(interest, 0.01);
+      $("es-bars").innerHTML =
+        bar("Interest paid", interest / mx * 100, moneyM(interest, 1), "var(--lapis-bright)") +
+        bar("Deductible", deductible / mx * 100, moneyM(deductible, 1), "var(--good)") +
+        bar("Disallowed", disallowed / mx * 100, moneyM(disallowed, 1), "var(--bad)");
+      var flag = $("es-flag");
+      var msg;
+      if (disallowed > 0 || de > 3) {
+        flag.style.borderLeftColor = "var(--warn)";
+        msg = "Thin-cap bites: " + (de > 3 ? "D/E is over 3:1" : "interest tops 50% of adjusted taxable income") +
+          ", so " + moneyM(disallowed, 1) + " of interest is non-deductible. The stripping is partly clawed back.";
+      } else {
+        flag.style.borderLeftColor = "var(--good)";
+        msg = "Fully deductible: the related-party debt shields " + moneyM(shield, 1) +
+          " of tax. Push debt past 3:1 or interest past 50% of ATI and the cap kicks in.";
+      }
+      $("es-flag-t").textContent = msg;
+    }
+    ["es-eq", "es-debt", "es-ir", "es-ati", "es-tr"].forEach(function (id) { $(id).addEventListener("input", calc); });
+    calc();
+  })();
+
+  /* ============================================================
+     TOOL 6 · FOREIGN TAX CREDIT CALCULATOR (Exhibit 15.4)
+     ============================================================ */
+  (function () {
+    if (!$("ftc-inc")) { return; }
+    function tbl(rows) {
+      var h = "";
+      for (var i = 0; i < rows.length; i++) {
+        var cls = rows[i][2] ? ' class="total"' : "";
+        h += "<tr" + cls + "><td>" + rows[i][0] + '</td><td class="v">' + rows[i][1] + "</td></tr>";
+      }
+      return h;
+    }
+    function calc() {
+      var bti = parseFloat($("ftc-inc").value), host = parseFloat($("ftc-host").value) / 100,
+        home = parseFloat($("ftc-home").value) / 100, wh = parseFloat($("ftc-wh").value) / 100;
+      $("ftc-inc-v").textContent = money(bti); $("ftc-host-v").textContent = pct(host * 100, 0);
+      $("ftc-home-v").textContent = pct(home * 100, 0); $("ftc-wh-v").textContent = pct(wh * 100, 0);
+      var foreignTax = bti * host;
+      var dividend = bti - foreignTax;
+      var whTax = dividend * wh;
+      var homePre = bti * home;
+      var creditable = foreignTax + whTax;
+      var additional = Math.max(0, homePre - creditable);
+      var totalYes = creditable + additional;
+      var homeNo = (dividend - whTax) * home;
+      var totalNo = foreignTax + whTax + homeNo;
+      var effYes = bti > 0 ? totalYes / bti * 100 : 0;
+      var effNo = bti > 0 ? totalNo / bti * 100 : 0;
+      $("ftc-no").innerHTML = tbl([
+        ["Before-tax foreign income", money(bti)],
+        ["Less foreign tax @ " + pct(host * 100, 0), "(" + money(foreignTax) + ")"],
+        ["Dividend to parent", money(dividend)],
+        ["Less withholding @ " + pct(wh * 100, 0), "(" + money(whTax) + ")"],
+        ["Less home tax @ " + pct(home * 100, 0), "(" + money(homeNo) + ")"],
+        ["Total taxes paid", money(totalNo), true],
+        ["Effective rate", pct(effNo, 1), true]
+      ]);
+      $("ftc-yes").innerHTML = tbl([
+        ["Before-tax foreign income", money(bti)],
+        ["Less foreign tax @ " + pct(host * 100, 0), "(" + money(foreignTax) + ")"],
+        ["Dividend to parent", money(dividend)],
+        ["Less withholding @ " + pct(wh * 100, 0), "(" + money(whTax) + ")"],
+        ["Incremental home tax (after credit)", "(" + money(additional) + ")"],
+        ["Total taxes paid", money(totalYes), true],
+        ["Effective rate", pct(effYes, 1), true]
+      ]);
+      $("ftc-eff").textContent = pct(effYes, 1);
+      $("ftc-eff-sub").textContent = "vs " + pct(effNo, 1) + " with no credit";
+      var note;
+      if (creditable >= homePre) {
+        note = "Foreign tax already exceeds the home bill — you hold excess credits and owe no extra home tax. The credit caps total at the higher of the two rates.";
+      } else {
+        note = "Credits limit total tax to the home rate (" + pct(home * 100, 0) + "). Without them, the two taxes stack sequentially to " + pct(effNo, 1) + " — which would make the firm uncompetitive.";
+      }
+      $("ftc-note-t").textContent = note;
+    }
+    ["ftc-inc", "ftc-host", "ftc-home", "ftc-wh"].forEach(function (id) { $(id).addEventListener("input", calc); });
+    calc();
+  })();
+
+  /* ============================================================
+     TOOL 7 · TRANSFER PRICING SHIFTER (Exhibit 15.5)
+     ============================================================ */
+  (function () {
+    if (!$("tp-price")) { return; }
+    var COGS = 1000, EXT = 2000, OE = 100, SCALE = 900;
+    function stackCol(name, rate, taxable) {
+      var t = Math.max(0, taxable);
+      var tax = t * rate, after = t - tax;
+      var hAfter = after / SCALE * 100, hTax = tax / SCALE * 100;
+      return '<div class="stackcol"><div class="stackbar">' +
+        '<div class="seg-block" style="height:' + clamp(hTax, 0, 100) + '%;background:var(--bad)">' + (tax >= 18 ? "€" + Math.round(tax) : "") + '</div>' +
+        '<div class="seg-block" style="height:' + clamp(hAfter, 0, 100) + '%;background:var(--good)">' + (after >= 30 ? "€" + Math.round(after) : "") + '</div>' +
+        '</div><div class="stacklab">' + name + '<span class="sub">@ ' + pct(rate * 100, 1) + " · taxable €" + Math.round(t) + '</span></div></div>';
+    }
+    function calc() {
+      var tp = parseFloat($("tp-price").value), rlo = parseFloat($("tp-rlo").value) / 100, rhi = parseFloat($("tp-rhi").value) / 100;
+      $("tp-price-v").textContent = "€" + commas(tp) + "k"; $("tp-rlo-v").textContent = pct(rlo * 100, 1); $("tp-rhi-v").textContent = pct(rhi * 100, 1);
+      var irlTaxable = tp - COGS - OE;
+      var turTaxable = EXT - tp - OE;
+      var taxIrl = Math.max(0, irlTaxable) * rlo;
+      var taxTur = Math.max(0, turTaxable) * rhi;
+      var totalTax = taxIrl + taxTur;
+      var net = (EXT - COGS - 2 * OE) - totalTax;
+      $("tp-tax").textContent = "€" + (totalTax).toFixed(1) + "k";
+      $("tp-tax-sub").textContent = "Ireland €" + taxIrl.toFixed(1) + "k + Turkey €" + taxTur.toFixed(1) + "k";
+      $("tp-net").textContent = "€" + net.toFixed(1) + "k";
+      $("tp-stacks").innerHTML = stackCol("Ireland", rlo, irlTaxable) + stackCol("Turkey", rhi, turTaxable);
+      var v;
+      if (rlo < rhi) {
+        v = "Ireland is the low-tax side, so raising the transfer price moves profit there and cuts the consolidated bill — the external €2,000k sale never changes. Push the price up and watch total tax fall.";
+      } else if (rlo > rhi) {
+        v = "Here Turkey is actually the lower-taxed side, so the incentive flips — a lower transfer price would shift profit toward Turkey.";
+      } else {
+        v = "Rates are equal, so the transfer price moves profit between units but leaves total tax unchanged.";
+      }
+      $("tp-verdict-t").textContent = v;
+    }
+    ["tp-price", "tp-rlo", "tp-rhi"].forEach(function (id) { $(id).addEventListener("input", calc); });
+    calc();
+  })();
+
+  /* ============================================================
+     TOOL 8 · CROSS-CREDITING BALANCER (Exhibit 15.6)
+     ============================================================ */
+  (function () {
+    if (!$("cc-tp")) { return; }
+    var IRL = 0.125;
+    var TUR = { E: 1000, corp: 0.22, wh: 0.05 };
+    var QAT = { E: 1000, corp: 0.10, wh: 0.02 };
+    function position(sub, payout) {
+      var corpTax = sub.E * sub.corp;
+      var after = sub.E - corpTax;
+      var div = after * payout;
+      var whTax = div * sub.wh;
+      var deemed = corpTax * payout + whTax;     // creditable foreign tax on distributed slice
+      var irish = sub.E * payout * IRL;          // Irish tax on grossed-up distributed earnings
+      return { deemed: deemed, irish: irish, pos: deemed - irish };
+    }
+    function miniBar(label, value, mx, color) {
+      return '<div style="display:flex;align-items:center;gap:8px;margin:4px 0">' +
+        '<div style="width:96px;font-size:11.5px;color:var(--text-dim)">' + label + '</div>' +
+        '<div style="flex:1;height:16px;background:rgba(255,255,255,.05);border-radius:5px;overflow:hidden">' +
+        '<div style="height:100%;width:' + clamp(value / mx * 100, 0, 100) + '%;background:' + color + '"></div></div>' +
+        '<div style="width:54px;text-align:right;font-family:var(--mono);font-size:11.5px;color:var(--gold-soft)">€' + value.toFixed(0) + '</div></div>';
+    }
+    function colBlock(name, p, mx) {
+      var excess = Math.max(0, p.pos), deficit = Math.max(0, -p.pos);
+      var tag = excess > 0
+        ? '<span class="tag active">+€' + excess.toFixed(0) + ' excess credit</span>'
+        : '<span class="tag passive">−€' + deficit.toFixed(0) + ' deficit</span>';
+      return '<div class="stackcol" style="justify-content:flex-start;height:auto;gap:8px">' +
+        '<div class="stacklab" style="margin-bottom:2px">' + name + '</div>' +
+        miniBar("Foreign credit", p.deemed, mx, "var(--lapis-bright)") +
+        miniBar("Irish 12.5% req", p.irish, mx, "var(--gold)") +
+        '<div style="margin-top:4px">' + tag + '</div></div>';
+    }
+    function calc() {
+      var tp = parseFloat($("cc-tp").value) / 100, qp = parseFloat($("cc-qp").value) / 100;
+      $("cc-tp-v").textContent = pct(tp * 100, 0); $("cc-qp-v").textContent = pct(qp * 100, 0);
+      var pt = position(TUR, tp), pq = position(QAT, qp);
+      var excess = Math.max(0, pt.pos) + Math.max(0, pq.pos);
+      var deficit = Math.max(0, -pt.pos) + Math.max(0, -pq.pos);
+      var sumIrish = pt.irish + pq.irish, sumDeemed = pt.deemed + pq.deemed;
+      var netExtra = Math.max(0, sumIrish - sumDeemed);
+      $("cc-exc").textContent = "€" + excess.toFixed(0);
+      $("cc-def").textContent = "€" + deficit.toFixed(0);
+      $("cc-net").textContent = "€" + netExtra.toFixed(0);
+      var mx = Math.max(pt.deemed, pt.irish, pq.deemed, pq.irish, 1);
+      $("cc-stacks").innerHTML = colBlock("Aidan Turkey (22%)", pt, mx) + colBlock("Aidan Qatar (10%)", pq, mx);
+      var noCC = Math.max(0, pt.irish - pt.deemed) + Math.max(0, pq.irish - pq.deemed);
+      var saved = noCC - netExtra;
+      var v;
+      if (netExtra <= 0.5) {
+        v = "Balanced: Turkey's excess credits fully absorb Qatar's deficit, so no extra Irish tax is owed. Cross-crediting saves €" + saved.toFixed(0) + " versus taxing each stream on its own.";
+      } else {
+        v = "Qatar's low rate leaves a €" + netExtra.toFixed(0) + " deficit that Turkey's credits don't yet cover. Raise Turkey's payout (or hit Auto-balance) to pool more excess credit against it.";
+      }
+      $("cc-verdict-t").textContent = v;
+    }
+    $("cc-auto").addEventListener("click", function () {
+      // bring Qatar to full payout, set Turkey payout so its excess ≈ Qatar's deficit
+      $("cc-qp").value = 100;
+      var pq = position(QAT, 1);
+      var deficit = Math.max(0, -pq.pos);
+      var perPt = position(TUR, 1).pos; // excess at full payout
+      var needed = perPt > 0 ? deficit / perPt : 1;
+      var snap = clamp(Math.round(needed * 100 / 5) * 5, 0, 100);
+      $("cc-tp").value = snap;
+      paintRange($("cc-tp")); paintRange($("cc-qp"));
+      calc();
+    });
+    ["cc-tp", "cc-qp"].forEach(function (id) { $(id).addEventListener("input", calc); });
+    calc();
+  })();
+
+  /* ============================================================
+     TOOL 9 · GILTI MINIMUM-TAX CALCULATOR
+     ============================================================ */
+  (function () {
+    if (!$("gilti-fi")) { return; }
+    var DED = 0.105, FTCcap = 0.80, BREAK = 13.125;
+    function row(label, val, isTotal) {
+      return "<tr" + (isTotal ? ' class="total"' : "") + "><td>" + label + '</td><td class="v">' + val + "</td></tr>";
+    }
+    function calc() {
+      var fi = parseFloat($("gilti-fi").value), qbai = parseFloat($("gilti-qbai").value), fr = parseFloat($("gilti-fr").value) / 100;
+      $("gilti-fi-v").textContent = moneyM(fi, 0); $("gilti-qbai-v").textContent = moneyM(qbai, 0); $("gilti-fr-v").textContent = pct(fr * 100, 1);
+      var routine = 0.10 * qbai;
+      var gilti = Math.max(0, fi - routine);
+      var foreignTax = gilti * fr;
+      var tentative = gilti * DED;
+      var ftc = FTCcap * foreignTax;
+      var residual = Math.max(0, tentative - ftc);
+      var totalTax = foreignTax + residual;
+      var eff = gilti > 0 ? totalTax / gilti * 100 : 0;
+      $("gilti-base").textContent = moneyM(gilti, 1);
+      $("gilti-base-sub").textContent = "= " + moneyM(fi, 0) + " − 10% × " + moneyM(qbai, 0) + " (QBAI)";
+      $("gilti-eff").textContent = gilti > 0 ? pct(eff, 2) : "—";
+      $("gilti-eff").className = "rbig" + (gilti > 0 && residual <= 0.0001 ? " good" : " gold");
+      $("gilti-eff-sub").textContent = gilti > 0 ? "foreign " + pct(fr * 100, 1) + " + U.S. top-up " + pct(residual / gilti * 100, 2) : "no GILTI captured";
+      $("gilti-tbl").innerHTML =
+        row("GILTI base", moneyM(gilti, 1)) +
+        row("Foreign tax @ " + pct(fr * 100, 1), moneyM(foreignTax, 2)) +
+        row("U.S. tentative @ 10.5%", moneyM(tentative, 2)) +
+        row("Less FTC (80% of foreign)", "(" + moneyM(ftc, 2) + ")") +
+        row("U.S. residual tax", moneyM(residual, 2)) +
+        row("Total tax", moneyM(totalTax, 2), true) +
+        row("Effective rate", gilti > 0 ? pct(eff, 2) : "—", true);
+      var frRate = fr * 100;
+      var topRate = gilti > 0 ? residual / gilti * 100 : 0;
+      $("gilti-bars").innerHTML =
+        bar("Foreign tax", frRate / 25 * 100, pct(frRate, 2), "var(--lapis-bright)") +
+        bar("U.S. top-up", topRate / 25 * 100, pct(topRate, 2), "var(--gold)");
+      var v;
+      if (gilti <= 0) {
+        v = "No GILTI: the unit's return doesn't exceed 10% of its tangible assets, so nothing is captured. GILTI bites hardest on IP-heavy units holding few tangible assets.";
+      } else if (frRate >= BREAK) {
+        v = "At " + pct(frRate, 2) + " (≥ the 13.125% break-even) the 80% credit fully covers the U.S. minimum — no top-up owed. The effective rate is just the foreign rate.";
+      } else {
+        v = "Below the 13.125% break-even, the U.S. top-up lifts the effective rate to " + pct(eff, 2) + " — the lower the foreign rate, the bigger that top-up.";
+      }
+      $("gilti-verdict-t").textContent = v;
+    }
+    ["gilti-fi", "gilti-qbai", "gilti-fr"].forEach(function (id) { $(id).addEventListener("input", calc); });
+    calc();
+  })();
+
+  /* ============================================================
+     TOOL 10 · DOUBLE IRISH DUTCH SANDWICH — STEP WALK-THROUGH
+     ============================================================ */
+  (function () {
+    if (!$("di-svg")) { return; }
+    var baseFill = {
+      "di-n-sales": "rgba(74,84,232,0.16)", "di-n-irl-l": "rgba(59,203,145,0.12)",
+      "di-n-us": "rgba(74,84,232,0.16)", "di-n-irl-h": "rgba(59,203,145,0.12)",
+      "di-n-nl": "rgba(240,169,59,0.10)", "di-n-bmu": "rgba(242,107,132,0.10)"
+    };
+    var steps = [
+      { edges: [], nodes: ["di-n-us"], gold: [], d: "Step 1 — Google's R&D builds the intellectual property in the United States, where roughly 99% of development happens." },
+      { edges: ["di-e0"], nodes: ["di-n-us", "di-n-irl-h", "di-n-bmu"], gold: [], d: "Step 2 — The IP is assigned to Google Ireland Holdings. A quirk of Irish law taxes a company where it is controlled — and Holdings is managed from Bermuda, which doesn't tax foreign-source income." },
+      { edges: ["di-e1"], nodes: ["di-n-sales", "di-n-irl-l"], gold: [], d: "Step 3 — Across the EU, customers sign and finalize purchases through Google Ireland Ltd, so the sales are Irish — taxed at just 12.5%." },
+      { edges: ["di-e2"], nodes: ["di-n-irl-l", "di-n-nl"], gold: [], d: "Step 4 — Google Ireland Ltd pays large royalties out toward the IP owner, stripping most of its taxable profit. The payment is routed through a Dutch conduit." },
+      { edges: ["di-e3"], nodes: ["di-n-nl", "di-n-irl-h"], gold: [], d: "Step 5 — The Netherlands passes the royalties on to Google Ireland Holdings. This 'Dutch sandwich' layer exploits EU treaties to avoid withholding tax." },
+      { edges: ["di-e4"], nodes: ["di-n-bmu", "di-n-irl-h"], gold: ["di-n-bmu"], d: "Step 6 — Because Holdings is controlled from Bermuda, the pooled royalties are taxed at 0%. Worldwide profit lands where almost no tax is due." }
+    ];
+    var idx = 0;
+    var allEdges = ["di-e0", "di-e1", "di-e2", "di-e3", "di-e4"];
+    var allNodes = Object.keys(baseFill);
+    function render() {
+      // reset
+      for (var e = 0; e < allEdges.length; e++) {
+        var ed = $(allEdges[e]);
+        if (ed) { ed.classList.remove("lit"); ed.setAttribute("marker-end", "url(#arrow)"); }
+      }
+      for (var n = 0; n < allNodes.length; n++) {
+        var nd = $(allNodes[n]);
+        if (nd) { nd.setAttribute("fill", baseFill[allNodes[n]]); nd.setAttribute("stroke", "var(--line)"); nd.setAttribute("stroke-width", "1.4"); }
+      }
+      // cumulative highlight up to idx
+      for (var s = 0; s <= idx; s++) {
+        steps[s].edges.forEach(function (id) {
+          var el = $(id); if (el) { el.classList.add("lit"); el.setAttribute("marker-end", "url(#arrowlit)"); }
+        });
+        steps[s].nodes.forEach(function (id) {
+          var el = $(id); if (el) {
+            el.setAttribute("fill", "rgba(122,130,244,0.26)");
+            el.setAttribute("stroke", "var(--lapis-glow)"); el.setAttribute("stroke-width", "2");
+          }
+        });
+      }
+      // gold accent for the final landing node when reached
+      steps[idx].gold.forEach(function (id) {
+        var el = $(id); if (el) { el.setAttribute("stroke", "var(--gold)"); el.setAttribute("stroke-width", "2.6"); el.setAttribute("fill", "rgba(233,185,73,0.16)"); }
+      });
+      $("di-step").textContent = "Step " + (idx + 1) + " / " + steps.length;
+      $("di-desc").innerHTML = steps[idx].d;
+    }
+    $("di-next").addEventListener("click", function () { idx = clamp(idx + 1, 0, steps.length - 1); render(); });
+    $("di-prev").addEventListener("click", function () { idx = clamp(idx - 1, 0, steps.length - 1); render(); });
+    $("di-reset").addEventListener("click", function () { idx = 0; render(); });
+    render();
+  })();
+
+})();
+</script>
+</body>
+</html>
